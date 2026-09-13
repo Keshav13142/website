@@ -1,9 +1,27 @@
 ---
-import Home from '@active-design';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { activeDesign } from '../designs/config';
-import { getPortfolioView } from '../lib/portfolio-view';
-
-const view = await getPortfolioView();
+import { designRegistry } from '../designs/registry';
+import { designIds } from '../designs/types';
+import { presentation } from '../data/presentation';
 ---
-<BaseLayout design={activeDesign}><Home {view} /></BaseLayout>
+<BaseLayout title="Five ways in" description="Choose a presentation for Keshav S's personal website.">
+  <div class="chooser">
+    <header><p>Keshav S</p><h1>A small personal website.</h1><p>{presentation.chooser}</p></header>
+    <nav aria-label="Choose a design"><ol>{designIds.map((id) => <li><a href={`/${id}`}><strong>{designRegistry[id].label}</strong><span>{designRegistry[id].description}</span></a></li>)}</ol></nav>
+  </div>
+</BaseLayout>
+<style>
+  .chooser { width: min(100% - 2rem, 48rem); margin: 0 auto; padding: clamp(3rem, 10vw, 8rem) 0; color: #14213d; --focus: #005fcc; }
+  .chooser header { max-width: 38rem; }
+  .chooser header > p:first-child { font-size: .9rem; font-weight: 700; }
+  .chooser h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(3rem, 11vw, 6.5rem); font-weight: 400; letter-spacing: -.06em; line-height: .92; }
+  .chooser header > p:last-child { margin: 1.5rem 0 0; color: #40526d; font-size: 1.15rem; }
+  .chooser ol { margin: clamp(3rem, 8vw, 6rem) 0 0; padding: 0; list-style: none; border-top: 1px solid #aebdce; }
+  .chooser li { border-bottom: 1px solid #aebdce; }
+  .chooser a { display: grid; grid-template-columns: minmax(11rem, .8fr) 1.2fr; gap: 1rem; padding: 1.25rem 0; color: #083f88; text-decoration: none; }
+  .chooser a:hover { background: #eff6ff; }
+  .chooser strong { font-size: 1.25rem; } .chooser span { color: #40526d; }
+  @media (max-width: 34rem) { .chooser a { grid-template-columns: 1fr; gap: .25rem; } }
+  :global(html[data-theme="dark"]) .chooser { color: #e8f0ff; --focus: #9dcbff; } :global(html[data-theme="dark"]) { background: #101827; } :global(html[data-theme="dark"]) .chooser header > p:last-child, :global(html[data-theme="dark"]) .chooser span { color: #b7c7dd; } :global(html[data-theme="dark"]) .chooser ol, :global(html[data-theme="dark"]) .chooser li { border-color: #53657d; } :global(html[data-theme="dark"]) .chooser a { color: #9dcbff; } :global(html[data-theme="dark"]) .chooser a:hover { background: #17253a; }
+  @media (prefers-color-scheme: dark) { :global(html:not([data-theme])) { background: #101827; } :global(html:not([data-theme])) .chooser { color: #e8f0ff; --focus: #9dcbff; } :global(html:not([data-theme])) .chooser header > p:last-child, :global(html:not([data-theme])) .chooser span { color: #b7c7dd; } :global(html:not([data-theme])) .chooser ol, :global(html:not([data-theme])) .chooser li { border-color: #53657d; } :global(html:not([data-theme])) .chooser a { color: #9dcbff; } :global(html:not([data-theme])) .chooser a:hover { background: #17253a; } }
+</style>

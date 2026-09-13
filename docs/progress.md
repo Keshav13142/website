@@ -1,61 +1,27 @@
-# Portfolio Implementation Progress
+# Portfolio implementation progress
 
-## Architecture Status
-Finalized. See `docs/architecture.md`.
+## Current state
 
-## Current Phase
-Final Oracle fixes and release-style validation complete.
+The personality-led redesign is implemented. Root is an indexable chooser and `/v1` through `/v5` are noindex public static comparison routes with five different page compositions. Old projects, experience, metrics, capabilities, empty writing navigation, and obsolete active-design plumbing were removed from generated output.
 
-## Completed
-- Read repository instructions, initial Git state, local reference PDFs, and available tooling.
-- Completed independent repository, factual-source, and architecture reviews.
-- Finalized the single Astro/static/TypeScript architecture.
-- Documented content reconciliation and privacy/deployment boundaries.
-- Implemented and validated the Astro shared foundation: strict TypeScript, normalized factual data, project/post/journal schemas, central visibility policy, shared routes/layouts/SEO, build-mode scripts, design registry contract, and maintenance README.
-- Completed the required independent foundation review and applied all accepted findings: complete typed design input, normalized impact metrics, unified metadata/component registry, and correctly gated preview index.
-- Froze the design contract: `DesignHomeProps`/`PortfolioView`, `DesignId`, single registry, active-design config, preview route, shared factual data, content policy, routing, and SEO. Each design now owns only its own `src/designs/<id>/` files.
+## Decisions retained
 
-## In Progress
-- No implementation work is active; final handoff can be prepared.
+- Astro static generation, strict TypeScript, ordinary CSS, central content policy, and future Markdown posts/journal remain.
+- Bun is the package manager and runtime. Historical npm validation belongs only to git history.
+- Each design owns navigation and presentation. Five direct route stubs keep inactive design CSS out of every artifact. `BaseLayout` owns document metadata and accessible theme behavior.
+- Designs use shared modest personal copy. No unsupported achievements, contact data, or private infrastructure details were added.
 
-## Remaining
-- Optional browser-assisted responsive/screen-reader validation when a browser-capable environment is available.
+## Final validation
 
-## Important Decisions
-- npm + Astro static generation with strict TypeScript.
-- One centralized content-policy module governs routability and discovery.
-- Public builds are safe by default; private artifacts require external authentication.
-- Design selection is build-time/server-rendered through a narrow registry; no browser-side design switcher.
+```bash
+bun install --frozen-lockfile
+bun run check
+bun run test
+bun run build
+bun run test:build
+git diff --check
+```
 
-## Assumptions Made
-- `Keshav S` is the safe display name until a preferred full name is supplied.
-- Conflicting internship end months are rendered only as `2022–2023`.
-- The supplied PDFs remain local reference sources only.
+Parent reran all commands above successfully after making `check` and `preview` explicitly execute Astro with Bun. Five tests passed with 13 assertions. Parent preview/browser smoke verified v4 Dark footer colors, no horizontal overflow, System attribute removal, and no reported browser errors. The first browser navigation preceded server readiness; retrying after an HTTP readiness check passed. Final output is a clean public build. Preservation checkpoint: `3e4c042`. Redesign changes remain uncommitted.
 
-## Known Issues
-- No source-supported project URLs/screenshots or Comcast accomplishments are available; these will remain omitted.
-
-## Validation Performed
-- Inspected Git status/layout/ignore rules; extracted and compared both PDFs.
-- Confirmed Node 22.18.0, npm 10.9.3, pnpm 10.15.0, Yarn 1.22.22, Bun 1.4.0, and the selected Astro 7.3.2 foundation.
-- Incorporated Phase A reports: repository scout, content auditor, and architecture critic.
-- Foundation worker ran `npm install`, `npm run check`, public/private builds, a temporary private/draft sentinel matrix, preview-route build, and final public build successfully. Node 22.18.0 is below a transitive `undici` engine preference (>=22.19.0), but all checks passed.
-- Precision: `npm run check`, public build, preview build, and generated root/preview HTML inspection passed.
-- Wave 1 integration: parent reran `npm run check`, preview build, preview-route assertions for Precision/Editorial, private-data/PDF/phone scan, and `git diff --check`; all passed.
-- Workbench: `npm run check`, public build, preview build, generated-output assertion, and whitespace checks passed.
-- Wave 2 integration: parent reran `npm run check`, preview build, all-four-preview assertions, phone/PDF scan, and whitespace check; all passed. Removed the now-unused shared design fallback.
-- Quality audit: content accuracy passed. Privacy review found sitemap disclosure of unlisted content and incomplete `.env` ignores. Accessibility review found narrow-screen overflow, contrast, touch-target, nested-main, empty-heading, and focus contrast issues. Maintainability review found inert post metadata, duplicated identity data, dead certifications, nested-main, and stale README wording.
-- Audit fixes: replaced the generic sitemap integration with a policy-driven static endpoint; hardened `.env` ignores; fixed audit-reported reflow, contrast, touch-target, heading/landmark, metadata, identity-data, and README issues. `npm run check`, private build, preview build, public build, sitemap sentinel checks, metadata sentinel checks, no-leak scan, whitespace check, and no-staged-file check passed.
-- Final Oracle critique found three concrete integration fixes: development launcher validation, selected-design lazy loading/shell coverage for long-form pages, and noindex/sitemap handling for unlisted/canonical content. All were applied and validated: `npm run dev` starts in development mode; normal roots emit only the active home CSS; shared pages carry typed active-design shell tokens; preview/public/private builds and a temporary sitemap/canonical/unlisted/private/draft sentinel matrix passed. Temporary fixtures were removed before the final clean public build.
-- Final parent validation: reran `npm run check`, clean public and private builds, public leak scans (phone/PDF references), root-relative internal-link verification across generated HTML, whitespace check, and a final clean public artifact build. All passed; only expected empty posts/journal notices remain.
-
-## Subagent Results Already Incorporated
-- Phase A reports stored in the session artifacts for workflow `cc623a4f-0088-44fa-b13a-08effec051e1`.
-- Shared-foundation implementation and validation handoff stored for workflow `26a94130-2c97-451b-94f0-01b4ed8ea32d`.
-- Foundation review (`23534e13-b5b2-47ec-8027-319da0814a1e`) and accepted-fix handoff (`f5ddf769-2664-4792-afef-0dffbeb3fc50`) incorporated.
-
-## Safe Resume Point
-- Repository is at a validated final public artifact. Read `docs/architecture.md` and this progress file before any future content/design changes.
-
-## Next Action
-- Set `SITE_URL` before deployment and select a preferred design in `src/designs/active-design.json` if Precision is not the desired default.
+Browser review covered `/v1` through `/v5` at desktop and phone widths, light and dark themes, keyboard controls, and System-mode OS changes. With System selected, all five changed from their light backgrounds to their expected dark backgrounds while `data-theme` remained absent. Focus contrast ratios are 10.57 (v1), 9.39 (v2), 9.83 (v3), 14.18 (v4), and 10.93 (v5) against dark main surfaces; v4's dark footer text and focus ring are both 8.75. The final artifact checks also assert route CSS isolation.

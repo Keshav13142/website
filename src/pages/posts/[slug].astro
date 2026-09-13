@@ -1,18 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { routable } from '../../lib/content-policy';
 export async function getStaticPaths() { return routable(await getCollection('posts')).map((post) => ({ params: { slug: post.id }, props: { post } })); }
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post } = Astro.props; const { Content } = await render(post);
 ---
-<ArticleLayout
-  title={post.data.title}
-  description={post.data.description}
-  publishedDate={post.data.pubDate}
-  updatedDate={post.data.updatedDate}
-  series={post.data.series}
-  canonicalUrl={post.data.canonicalUrl}
-  noIndex={post.data.visibility === 'unlisted'}
-  tags={post.data.tags}
-><Content /></ArticleLayout>
+<BaseLayout title={post.data.title} description={post.data.description} canonicalUrl={post.data.canonicalUrl} noIndex={post.data.visibility === 'unlisted'}><article class="writing"><h1>{post.data.title}</h1><p>{post.data.description}</p><Content /></article></BaseLayout>
+<style>.writing { width:min(100% - 2rem, 44rem); margin:5rem auto; line-height:1.7; } .writing h1 { font-size:clamp(2.5rem,8vw,5rem); }</style>

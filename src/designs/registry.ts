@@ -1,27 +1,10 @@
-import { designMetadata } from './definitions';
 import type { DesignDefinition, DesignId } from './types';
 
-/**
- * The single build-time registry. Each design owns a typed lazy Home loader
- * while sharing the same factual view model. The selected root therefore does
- * not include inactive home CSS.
- */
+/** Metadata for the chooser. Route stubs import their own adapter directly. */
 export const designRegistry = {
-  precision: {
-    ...designMetadata.precision,
-    loadHome: () => import('./precision/PrecisionHome.astro'),
-  },
-  editorial: {
-    ...designMetadata.editorial,
-    loadHome: () => import('./editorial/EditorialHome.astro'),
-  },
-  workbench: {
-    ...designMetadata.workbench,
-    loadHome: () => import('./workbench/WorkbenchHome.astro'),
-  },
-  grid: {
-    ...designMetadata.grid,
-    loadHome: () => import('./grid/GridHome.astro'),
-  },
+  v1: { id: 'v1', label: 'Personal letter', description: 'Spacious, prose-led and quietly direct.' },
+  v2: { id: 'v2', label: 'Quiet workspace', description: 'A practical, compact working surface.' },
+  v3: { id: 'v3', label: 'Field notes', description: 'Pale paper, green ink and marginal observations.' },
+  v4: { id: 'v4', label: 'Playful index', description: 'Bold type and a little welcome disorder.' },
+  v5: { id: 'v5', label: 'Pocket website', description: 'Narrow, modest and close to the reader.' },
 } satisfies Record<DesignId, DesignDefinition>;
-

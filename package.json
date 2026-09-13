@@ -4,17 +4,22 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/astro.mjs dev development",
-    "check": "astro check",
-    "build": "node scripts/astro.mjs build public",
-    "build:public": "node scripts/astro.mjs build public",
-    "build:private": "node scripts/astro.mjs build private",
-    "preview": "astro preview"
+    "dev": "bun scripts/astro.ts dev development",
+    "dev:public": "bun scripts/astro.ts dev public",
+    "dev:private": "bun scripts/astro.ts dev private",
+    "check": "bunx --bun astro check",
+    "build": "bun scripts/astro.ts build public",
+    "build:public": "bun scripts/astro.ts build public",
+    "build:private": "bun scripts/astro.ts build private",
+    "preview": "bunx --bun astro preview",
+    "test": "bun test",
+    "test:build": "bun scripts/verify-build.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@types/bun": "^1.4.2",
     "astro": "^7.3.2",
-    "typescript": "^5.9.3",
-    "wrangler": "^4.131.1"
-  }
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "bun@1.4.0"
 }

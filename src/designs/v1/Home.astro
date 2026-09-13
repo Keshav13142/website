@@ -1,0 +1,21 @@
+---
+import ThemeControl from '../../components/ThemeControl.astro';
+import type { DesignHomeProps } from '../types';
+const { view } = Astro.props as DesignHomeProps;
+---
+<div class="v1">
+  <header class="v1-nav"><a href="/" class="v1-name">{view.profile.name}</a><ThemeControl /></header>
+  <article class="v1-letter">
+    <p class="v1-date">Hello.</p>
+    <h1>A quiet corner of the internet.</h1>
+    <p class="v1-lede">{view.presentation.introduction}</p>
+    <p>{view.presentation.professionalNote} <a href={view.contact.linkedIn} rel="me external">Visit LinkedIn</a>.</p>
+    <section aria-labelledby="v1-interests"><h2 id="v1-interests">The things I keep returning to</h2><ul>{view.presentation.interests.map((interest) => <li>{interest}</li>)}</ul></section>
+    <section class="v1-signoff" aria-labelledby="v1-contact"><h2 id="v1-contact">Say hello</h2><p>{view.presentation.contact}</p><p><a href={`mailto:${view.contact.email}`}>{view.contact.email}</a></p></section>
+  </article>
+</div>
+<style is:global>
+.v1 { --bg:#fff; --ink:#17213a; --muted:#52627d; --link:#064da8; --line:#cad3e0; --focus:#064da8; --control-on:#fff; --theme-active:var(--link); min-height:100vh; padding:1.25rem; background:var(--bg); color:var(--ink); font-family:Georgia, 'Times New Roman', serif; }
+.v1-nav { width:min(100%, 72rem); margin:auto; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-family:ui-sans-serif,system-ui,sans-serif; font-size:.9rem; }.v1-name { color:var(--ink); font-weight:700; text-decoration:none; }.v1 .theme-control { color:var(--link); }.v1-letter { width:min(100%, 44rem); margin:clamp(4rem,12vw,10rem) 0 clamp(4rem,10vw,8rem) clamp(0rem,9vw,9rem); }.v1 h1 { max-width:13ch; margin:.35rem 0 1.6rem; font-size:clamp(3.2rem,8vw,6.8rem); font-weight:400; letter-spacing:-.065em; line-height:.9; }.v1 p,.v1 li { font-size:clamp(1.12rem,2vw,1.38rem); line-height:1.65; }.v1-lede { max-width:34ch; font-size:clamp(1.4rem,2.7vw,1.8rem)!important; }.v1-date { margin:0; color:var(--muted); font-style:italic; }.v1 a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:.18em; }.v1 section { margin-top:clamp(3rem,8vw,6rem); padding-top:1.25rem; border-top:1px solid var(--line); }.v1 h2 { margin:0 0 1.2rem; font-size:1.1rem; font-weight:700; }.v1 ul { padding-left:1.2rem; }.v1 li + li { margin-top:.7rem; }.v1-signoff { padding-bottom:3rem; }
+html[data-theme="dark"] .v1 { --bg:#111827; --ink:#edf2ff; --muted:#b5c0d4; --link:#9dccff; --line:#45536b; --focus:#9dccff; --control-on:#111827; } @media (prefers-color-scheme:dark) { html:not([data-theme]) .v1 { --bg:#111827; --ink:#edf2ff; --muted:#b5c0d4; --link:#9dccff; --line:#45536b; --focus:#9dccff; --control-on:#111827; } } @media(max-width:38rem) { .v1-letter { margin-left:0; } .v1 { padding:.85rem; } }
+</style>

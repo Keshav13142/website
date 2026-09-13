@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home from '../designs/v3/Home.astro';
+import { designRegistry } from '../designs/registry';
+import { getPortfolioView } from '../lib/portfolio-view';
+const definition = designRegistry.v3;
+const view = getPortfolioView();
+---
+<BaseLayout title={definition.label} description={definition.description} noIndex><Home {view} /></BaseLayout>
