@@ -1,7 +1,7 @@
 # Content notes
 
-Reference PDFs remain local and ignored. The redesign intentionally removes old project, experience, capability, education, and metric presentation from generated output. It does not make new professional claims.
+Reference PDFs remain local and ignored. Public copy calls Keshav a software engineer and keeps the approved short summary. The tools list uses generic SQL, which covers PostgreSQL, Microsoft SQL Server, and Oracle without presenting a database-specific claim.
 
-The public copy only states that Keshav is a software engineer in Chennai and points to verified LinkedIn for professional detail. Local source evidence supports three modest interests: tuning a Linux/editor setup, tinkering with a self-hosted home server, and small workflow automation. It does not support claims about services currently running, uptime, infrastructure scale, productivity gains, or additional hobbies.
+The interests mention an editor/Linux setup, a self-hosted home server, small workflow automation, and learning where AI tools help in day-to-day development and how to use them thoughtfully. They do not claim services, scale, productivity gains, or expertise.
 
-Phone numbers, PDFs, private configuration, and unverified profile links remain omitted.
+Phone numbers, location, PDFs, private configuration, and unverified links remain omitted.

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
+---
+
+<BaseLayout title="Blog" description="Notes from Keshav S.">
+  <section class="page-content blog-index" aria-labelledby="blog-title">
+    <h1 id="blog-title">Blog</h1>
+    <p>Notes will show up here when I have something worth sharing.</p>
+    <form class="search" action="/blog" method="get" role="search">
+      <label for="blog-search">Search posts</label>
+      <div class="search-fields">
+        <input id="blog-search" name="q" type="search" autocomplete="off" />
+        <button type="button" data-clear-search hidden>Clear search</button>
+      </div>
+    </form>
+    <noscript><p class="search-note">Search needs JavaScript. Use your browser’s find feature to look through published posts.</p></noscript>
+    <p data-search-status aria-live="polite"></p>
+    <ul class="post-list" data-post-list>
+      {posts.map((post) => (
+        <li data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
+          <a href={`/blog/${post.id}/`}><h2>{post.data.title}</h2></a>
+          <p>{post.data.description}</p>
+          <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#blog-search');
+  const clear = document.querySelector<HTMLButtonElement>('[data-clear-search]');
+  const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const posts = [...document.querySelectorAll<HTMLElement>('[data-post]')];
+  let debounce: number | undefined;
+
+  const update = (value: string, replace = true) => {
+    const query = value.trim();
+    const matches = posts.filter((post) => post.dataset.searchable?.includes(query.toLowerCase()) ?? false);
+    for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
+    if (clear) clear.hidden = value.length === 0;
+    if (status) {
+      if (query && matches.length > 0) status.textContent = `${matches.length} ${matches.length === 1 ? 'post' : 'posts'} found.`;
+      else if (query) status.textContent = `No posts match ‘${query}’.`;
+      else if (posts.length === 0) status.textContent = 'No published posts yet.';
+      else status.textContent = '';
+    }
+    if (replace) {
+      const url = new URL(window.location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+  };
+
+  if (search) {
+    const restoredQuery = new URL(window.location.href).searchParams.get('q') ?? '';
+    search.value = restoredQuery;
+    update(restoredQuery, false);
+    search.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => update(search.value), 200);
+    });
+    search.form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      window.clearTimeout(debounce);
+      update(search.value);
+    });
+  }
+
+  clear?.addEventListener('click', () => {
+    window.clearTimeout(debounce);
+    if (search) search.value = '';
+    update('');
+    search?.focus();
+  });
+</script>
+</BaseLayout>

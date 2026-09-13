@@ -1,0 +1,28 @@
+---
+import { presentation } from '../data/presentation';
+import { profile } from '../data/profile';
+import { site } from '../data/site';
+---
+
+<article class="page-content home">
+  <h1>Hi, I’m {profile.name}.</h1>
+  <p class="intro">{presentation.summary}</p>
+  <hr />
+  <section>
+    <h2>Tools I’ve worked with</h2>
+    <ul class="tools">
+      {presentation.tools.map((tool) => <li>{tool}</li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>A few things I like</h2>
+    <ul class="interests">
+      {presentation.interests.map((interest) => <li>{interest}</li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p>{presentation.contact}</p>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+</article>

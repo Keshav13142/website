@@ -1,23 +1,22 @@
 # Keshav S
 
-A small static personal website, built with Astro, TypeScript, plain CSS, and Bun. It has five deliberately different presentations at `/v1` through `/v5`. The root route is a chooser. Comparison routes are noindex and do not appear in a sitemap.
+A small public static personal website built with Astro, TypeScript, plain CSS, and Bun. It has a homepage and a blog for real Markdown posts.
 
 ## Run it
 
 ```bash
 bun install --frozen-lockfile
 bun run dev
+bun run lint
 bun run check
-bun run test
 bun run build
-bun run test:build
 bun run preview
 ```
 
-`bun run build` always creates a clean public artifact. `bun run build:private` can include private Markdown but is not authentication. Deploy a private artifact only behind Cloudflare Access or an authenticated reverse proxy.
+`bun run build` deletes `dist/` before creating the public static artifact. Set the optional non-secret `SITE_URL` in `.env` when canonical URLs and the sitemap need an absolute base URL.
 
 ## Content
 
-`src/data/` holds the small shared personal view. `src/content/posts/` and `src/content/journal/` remain ready for future Markdown. Journal entries default to private drafts. Public routes are generated only through `src/lib/content-policy.ts`; unlisted entries are routable but not private.
+Personal copy lives in `src/data/`. Add authored Markdown posts to `src/content/blog/`; their frontmatter requires `title`, `description`, and `publishedDate`, with optional `updatedDate`. Astro creates `/blog/[slug]` routes and includes them in the sitemap when `SITE_URL` is set.
 
-The five adapters in `src/designs/` consume the same typed view. Add a real writing route only after there is authored content. Reference PDFs are local source material, never public assets.
+Reference PDFs are local source material and never public assets. The repository is private, but deploy the generated output as a public static site.

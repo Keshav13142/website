@@ -1,9 +1,0 @@
----
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { routable } from '../../lib/content-policy';
-export async function getStaticPaths() { return routable(await getCollection('journal')).map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
-const { entry } = Astro.props; const { Content } = await render(entry);
----
-<BaseLayout title={entry.data.title} description="Journal entry" noIndex={entry.data.visibility !== 'public'}><article class="writing"><h1>{entry.data.title}</h1><Content /></article></BaseLayout>
-<style>.writing { width:min(100% - 2rem, 44rem); margin:5rem auto; line-height:1.7; } .writing h1 { font-size:clamp(2.5rem,8vw,5rem); }</style>
