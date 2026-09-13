@@ -23,9 +23,7 @@ const blogIsCurrent = currentPath === '/blog' || currentPath.startsWith('/blog/'
       rel="me noopener noreferrer"
       target="_blank"
     >
-      <svg class="linkedin-mark" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.41v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.28 2.37 4.28 5.46v6.29ZM5.32 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.04H3.54V8.98H7.1v11.47Z" />
-      </svg>
+      <span class="social-mark social-mark--linkedin" aria-hidden="true"></span>
       <span class="tooltip" id="linkedin-tooltip" role="tooltip">LinkedIn profile</span>
     </a>
     <a
@@ -36,10 +34,7 @@ const blogIsCurrent = currentPath === '/blog' || currentPath.startsWith('/blog/'
       rel="me noopener noreferrer"
       target="_blank"
     >
-      <!-- Git logo path from Simple Icons, https://simpleicons.org/?q=git (CC0-1.0). -->
-      <svg class="git-mark" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M22.546 10.24 13.405 1.1a1.56 1.56 0 0 0-2.207 0L9.3 3l2.405 2.406a1.86 1.86 0 0 1 1.88.445 1.86 1.86 0 0 1 .445 1.88l2.319 2.32a1.858 1.858 0 0 1 1.91.42 1.86 1.86 0 0 1 0 2.63 1.86 1.86 0 0 1-2.63 0 1.866 1.866 0 0 1-.405-2.035l-2.164-2.165v5.697a1.86 1.86 0 0 1 .49 1.94 1.86 1.86 0 0 1-3.036.607 1.86 1.86 0 0 1 .49-1.94V9.457a1.86 1.86 0 0 1-.49-1.94 1.86 1.86 0 0 1-.407-.67L7.82 4.46.454 11.825a1.56 1.56 0 0 0 0 2.207l9.14 9.14a1.56 1.56 0 0 0 2.208 0l10.744-10.745a1.56 1.56 0 0 0 0-2.207Z" />
-      </svg>
+      <span class="social-mark social-mark--git" aria-hidden="true"></span>
       <span class="tooltip" id="codeberg-tooltip" role="tooltip">Codeberg profile</span>
     </a>
     <ThemeControl />
@@ -51,8 +46,10 @@ const blogIsCurrent = currentPath === '/blog' || currentPath.startsWith('/blog/'
     link.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         link.dataset.tooltipDismissed = 'true';
-        link.blur();
       }
+    });
+    link.addEventListener('focus', () => {
+      delete link.dataset.tooltipDismissed;
     });
     link.addEventListener('pointerleave', () => {
       delete link.dataset.tooltipDismissed;

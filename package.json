@@ -8,7 +8,9 @@
     "check": "bunx --bun astro check && bunx --bun tsc --noEmit --project tsconfig.json",
     "build": "bun scripts/build.ts",
     "preview": "bunx --bun astro preview",
-    "lint": "bunx --bun eslint . && bunx --bun stylelint \"src/**/*.{astro,css}\""
+    "lint": "bunx --bun eslint . && bunx --bun stylelint \"src/**/*.{astro,css}\"",
+    "deploy": "wrangler pages deploy dist --project-name=my-website --branch=main",
+    "reuse": "uvx reuse@6.2.0 lint"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
@@ -21,7 +23,8 @@
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.70.0"
+    "typescript-eslint": "^8.70.0",
+    "wrangler": "4.131.1"
   },
   "packageManager": "bun@1.4.0"
 }

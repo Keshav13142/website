@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Keshav S
+#
+# SPDX-License-Identifier: MIT
+
+when:
+  event: [pull_request, push]
+
+steps:
+  verify:
+    image: oven/bun:1.4.0
+    commands:
+      - bun install --frozen-lockfile
+      - bun run lint
+      - bun run check
+      - SITE_URL=https://profile.keshav11.dev bun run build
+
+  reuse:
+    image: python:3.14.2-alpine3.22
+    commands:
+      - pip install --no-cache-dir reuse==6.2.0
+      - reuse lint
+
+  deploy:
+    image: oven/bun:1.4.0
+    depends_on: [verify, reuse]
+    when:
+      event: push
+      branch: main
+    environment:
+      CLOUDFLARE_ACCOUNT_ID:
+        from_secret: CLOUDFLARE_ACCOUNT_ID
+      CLOUDFLARE_API_TOKEN:
+        from_secret: CLOUDFLARE_API_TOKEN
+    commands:
+      - bun install --frozen-lockfile
+      - SITE_URL=https://profile.keshav11.dev bun run build
+      - bun run deploy
