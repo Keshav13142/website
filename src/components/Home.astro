@@ -2,20 +2,46 @@
 import { presentation } from '../data/presentation';
 import { profile } from '../data/profile';
 import { site } from '../data/site';
+import { getPublishedPosts } from '../lib/blog';
+
+const posts = (await getPublishedPosts()).slice(0, 4);
+const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
 ---
 
 <article class="page-content home">
-  <h1>Hi, I’m {profile.name}.</h1>
-  <p class="intro">{presentation.summary}</p>
-  <hr />
+  <header class="home-intro">
+    <h1>{profile.name}</h1>
+    <p class="intro">{presentation.summary}</p>
+  </header>
+
+  {posts.length > 0 && (
+    <section class="home-section recent-posts" aria-labelledby="notes-heading">
+      <div class="section-title-row">
+        <h2 class="section-heading" id="notes-heading">Notes</h2>
+        <a class="section-link" href="/blog">All posts <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="compact-post-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.data.slug}/`}>
+              <time datetime={post.data.publishedDate.toISOString()}>{formatDate(post.data.publishedDate)}</time>
+              <span>{post.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="home-section" aria-labelledby="tools-heading">
-    <h2 class="section-heading" id="tools-heading">Tools I’ve worked with</h2>
+    <h2 class="section-heading" id="tools-heading">Tools</h2>
     <ul class="tools">
       {presentation.tools.map((tool) => <li>{tool}</li>)}
     </ul>
   </section>
+
   <section class="home-section" aria-labelledby="interests-heading">
-    <h2 class="section-heading" id="interests-heading">A few things I like</h2>
+    <h2 class="section-heading" id="interests-heading">Things I like</h2>
     <ul class="interests">
       {presentation.interests.map((interest) => (
         <li>
@@ -25,8 +51,9 @@ import { site } from '../data/site';
       ))}
     </ul>
   </section>
-  <section class="home-section" aria-labelledby="contact-heading">
-    <h2 class="section-heading" id="contact-heading">Contact</h2>
+
+  <section class="home-section contact-section" aria-labelledby="contact-heading">
+    <h2 class="section-heading" id="contact-heading">Elsewhere</h2>
     <p>{presentation.contact}</p>
     <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
   </section>

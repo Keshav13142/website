@@ -43,7 +43,7 @@ All committed non-draft Markdown becomes public. Keep unpublished work out of th
 
 ## Delivery
 
-`main` is production source of truth. Create a feature branch from `main`, commit and push it, open a pull request, review it, then merge when satisfied. Configure Codeberg branch protection outside this repository to require PRs, block direct and force pushes to `main`, require successful checks, and retain the solo manual review step.
+`main` is production source of truth. Create a feature branch from `main`, commit and push it, open a pull request, review it, then merge when satisfied. Codeberg branch protection is enabled outside this repository: it requires PRs, blocks direct and force pushes to `main`, requires successful checks, and retains the solo manual review step.
 
 The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It runs frozen install, lint, Astro/TypeScript checks, clean build, and `reuse lint` for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
 

@@ -21,9 +21,13 @@ const posts = await getPublishedPosts();
     <ul class="post-list" data-post-list>
       {posts.map((post) => (
         <li data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
-          <a href={`/blog/${post.data.slug}/`}><h2>{post.data.title}</h2></a>
-          <p>{post.data.description}</p>
-          <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+          <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
+            <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase()}</time>
+            <div>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </div>
+          </a>
         </li>
       ))}
     </ul>

@@ -27,7 +27,7 @@ const person = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfaf8" />
+    <meta name="theme-color" content="#f7f7f5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -47,7 +47,7 @@ const person = {
         }
         if (saved) document.documentElement.setAttribute('data-theme', saved);
         const dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c1b19' : '#fbfaf8');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111' : '#f7f7f5');
       })();
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)}></script>
@@ -76,7 +76,7 @@ const person = {
         const theme = effectiveTheme();
         if (choice) root.setAttribute('data-theme', choice);
         else root.removeAttribute('data-theme');
-        color?.setAttribute('content', theme === 'dark' ? '#1c1b19' : '#fbfaf8');
+        color?.setAttribute('content', theme === 'dark' ? '#111' : '#f7f7f5');
         for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
           button.dataset.themeCurrent = theme;
           button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
