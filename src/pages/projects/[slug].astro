@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { routable } from '../../lib/content-policy';
+export async function getStaticPaths() {
+  return routable(await getCollection('projects')).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<ArticleLayout title={project.data.title} description={project.data.summary} tags={project.data.technologies} noIndex={project.data.visibility === 'unlisted'}><Content /></ArticleLayout>

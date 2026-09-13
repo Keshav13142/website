@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/common/EmptyState.astro';
+import { discoverable } from '../../lib/content-policy';
+const posts = discoverable(await getCollection('posts')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Writing" description="Technical writing by Keshav S.">
+  <div class="page-shell"><header class="page-header"><p class="eyebrow">Writing</p><h1>Notes on engineering, systems, and delivery.</h1></header>
+  {posts.length ? <div class="post-list">{posts.map((post) => <article><p class="eyebrow">{post.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}</p><h2><a href={`/posts/${post.id}`}>{post.data.title}</a></h2><p>{post.data.description}</p></article>)}</div> : <EmptyState title="Writing is on the way.">Technical notes will be published here as Markdown posts.</EmptyState>}
+  </div>
+</BaseLayout>

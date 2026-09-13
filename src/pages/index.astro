@@ -1,0 +1,9 @@
+---
+import Home from '@active-design';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeDesign } from '../designs/config';
+import { getPortfolioView } from '../lib/portfolio-view';
+
+const view = await getPortfolioView();
+---
+<BaseLayout design={activeDesign}><Home {view} /></BaseLayout>

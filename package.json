@@ -1,0 +1,20 @@
+{
+  "name": "keshav-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev development",
+    "check": "astro check",
+    "build": "node scripts/astro.mjs build public",
+    "build:public": "node scripts/astro.mjs build public",
+    "build:private": "node scripts/astro.mjs build private",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^7.3.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.131.1"
+  }
+}

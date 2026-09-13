@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/common/EmptyState.astro';
+import { discoverable } from '../../lib/content-policy';
+const projects = discoverable(await getCollection('projects'));
+---
+<BaseLayout title="Projects" description="Source-supported personal engineering projects by Keshav S.">
+  <div class="page-shell"><header class="page-header"><p class="eyebrow">Projects</p><h1>Hands-on systems and product experiments.</h1></header>
+  {projects.length ? <div class="project-list">{projects.map((project) => <article class="project-teaser"><h2><a href={`/projects/${project.id}`}>{project.data.title}</a></h2><p>{project.data.summary}</p><ul class="tag-list">{project.data.technologies.map((technology) => <li>{technology}</li>)}</ul></article>)}</div> : <EmptyState title="Projects are being prepared.">New case studies will appear here as they are documented.</EmptyState>}
+  </div>
+</BaseLayout>

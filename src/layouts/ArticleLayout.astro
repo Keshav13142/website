@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props {
+  title: string;
+  description: string;
+  meta?: string;
+  tags?: readonly string[];
+  publishedDate?: Date;
+  updatedDate?: Date;
+  series?: string;
+  canonicalUrl?: string;
+  noIndex?: boolean;
+}
+const { title, description, meta, tags = [], publishedDate, updatedDate, series, canonicalUrl, noIndex = false } = Astro.props;
+const formatDate = (date: Date) => date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout {title} {description} {canonicalUrl} {noIndex}>
+  <article class="article-shell">
+    <header class="article-header">
+      {series && <p class="eyebrow">Series: {series}</p>}
+      {publishedDate ? (
+        <p class="eyebrow">Published <time datetime={publishedDate.toISOString()}>{formatDate(publishedDate)}</time>{updatedDate && <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}</p>
+      ) : meta && <p class="eyebrow">{meta}</p>}
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      {tags.length > 0 && <ul class="tag-list" aria-label="Tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</BaseLayout>

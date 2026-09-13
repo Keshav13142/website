@@ -1,0 +1,9 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { routable } from '../../lib/content-policy';
+export async function getStaticPaths() { return routable(await getCollection('journal')).map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ArticleLayout title={entry.data.title} description="Journal entry" meta={entry.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })} tags={entry.data.tags}><Content /></ArticleLayout>

@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { routable } from '../../lib/content-policy';
+export async function getStaticPaths() { return routable(await getCollection('posts')).map((post) => ({ params: { slug: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  publishedDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  series={post.data.series}
+  canonicalUrl={post.data.canonicalUrl}
+  noIndex={post.data.visibility === 'unlisted'}
+  tags={post.data.tags}
+><Content /></ArticleLayout>
