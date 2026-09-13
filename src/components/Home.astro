@@ -8,20 +8,25 @@ import { site } from '../data/site';
   <h1>Hi, I’m {profile.name}.</h1>
   <p class="intro">{presentation.summary}</p>
   <hr />
-  <section>
-    <h2>Tools I’ve worked with</h2>
+  <section class="home-section" aria-labelledby="tools-heading">
+    <h2 class="section-heading" id="tools-heading">Tools I’ve worked with</h2>
     <ul class="tools">
       {presentation.tools.map((tool) => <li>{tool}</li>)}
     </ul>
   </section>
-  <section>
-    <h2>A few things I like</h2>
+  <section class="home-section" aria-labelledby="interests-heading">
+    <h2 class="section-heading" id="interests-heading">A few things I like</h2>
     <ul class="interests">
-      {presentation.interests.map((interest) => <li>{interest}</li>)}
+      {presentation.interests.map((interest) => (
+        <li>
+          <span class="interest-title">{interest.title}</span>
+          <span class="interest-detail">{interest.detail}</span>
+        </li>
+      ))}
     </ul>
   </section>
-  <section>
-    <h2>Contact</h2>
+  <section class="home-section" aria-labelledby="contact-heading">
+    <h2 class="section-heading" id="contact-heading">Contact</h2>
     <p>{presentation.contact}</p>
     <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
   </section>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title description">
+  <title id="title">Static publishing path</title>
+  <desc id="description">Markdown moves through an Astro build to become a public blog page.</desc>
+  <rect width="960" height="320" fill="#f0ede7"/>
+  <g fill="#fbfaf8" stroke="#625d57" stroke-width="2">
+    <rect x="72" y="104" width="220" height="112"/>
+    <rect x="370" y="104" width="220" height="112"/>
+    <rect x="668" y="104" width="220" height="112"/>
+  </g>
+  <g fill="#292725" font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="182" y="152" font-size="22">Markdown</text>
+    <text x="480" y="152" font-size="22">Astro build</text>
+    <text x="778" y="152" font-size="22">Blog page</text>
+    <text x="182" y="182" font-size="15">frontmatter + writing</text>
+    <text x="480" y="182" font-size="15">static output</text>
+    <text x="778" y="182" font-size="15">public HTML</text>
+  </g>
+  <g fill="none" stroke="#7b3f17" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M292 160h58"/>
+    <path d="M590 160h58"/>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0v6l9-3z" fill="#7b3f17"/></marker>
+  </defs>
+</svg>

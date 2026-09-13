@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Keshav S
+#
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+[[annotations]]
+path = [
+  ".env.example",
+  ".gitignore",
+  ".stylelintrc.json",
+  ".woodpecker.yml",
+  "AGENTS.md",
+  "README.md",
+  "astro.config.mjs",
+  "bun.lock",
+  "docs/architecture.md",
+  "eslint.config.mjs",
+  "package.json",
+  "public/favicon.svg",
+  "public/robots.txt",
+  "public/blog/**",
+  "scripts/**",
+  "src/**",
+  "tsconfig.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Keshav S"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/content/blog/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Keshav S"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "public/icons/linkedin.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Fonticons, Inc."
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "public/icons/git.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "Simple Icons Collaborators"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["public/icons/sun.svg", "public/icons/moon.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Lucide Icons and Contributors"
+SPDX-License-Identifier = "ISC"

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title description">
+  <title id="title">A quiet page</title>
+  <desc id="description">An abstract article page with a heading, text lines, and one highlighted note.</desc>
+  <rect width="960" height="480" fill="#f0ede7"/>
+  <rect x="104" y="60" width="752" height="360" fill="#fbfaf8" stroke="#d7d1ca"/>
+  <rect x="154" y="112" width="306" height="24" fill="#292725"/>
+  <rect x="154" y="170" width="578" height="12" fill="#d7d1ca"/>
+  <rect x="154" y="202" width="495" height="12" fill="#d7d1ca"/>
+  <rect x="154" y="234" width="538" height="12" fill="#d7d1ca"/>
+  <rect x="154" y="286" width="360" height="74" fill="#f7e6d3"/>
+  <rect x="178" y="310" width="238" height="12" fill="#7b3f17"/>
+  <rect x="178" y="334" width="184" height="10" fill="#b17d57"/>
+</svg>
