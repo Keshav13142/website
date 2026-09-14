@@ -6,7 +6,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout title="Work" description="Professional experience for Keshav S.">
   <section class="page-content work-page" aria-labelledby="work-title">
-    <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
+    <a class="back-link" href="/">
+      <span aria-hidden="true">←</span> Home
+    </a>
     <h1 id="work-title">Work</h1>
     <ExperienceList entries={experience} presentation="detailed" />
   </section>

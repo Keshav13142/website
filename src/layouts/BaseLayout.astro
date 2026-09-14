@@ -46,17 +46,24 @@ const person = {
           // Browser storage may be unavailable.
         }
         if (saved) document.documentElement.setAttribute('data-theme', saved);
-        const dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111' : '#f7f7f5');
+        const dark =
+          saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', dark ? '#111' : '#f7f7f5');
       })();
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)}></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
     <div class="site-frame">
       <SiteHeader currentPath={Astro.url.pathname} />
-      <main id="main-content"><slot /></main>
+      <main id="main-content">
+        <slot />
+      </main>
     </div>
     <script>
       const root = document.documentElement;
@@ -81,7 +88,6 @@ const person = {
           const nextTheme = theme === 'dark' ? 'light' : 'dark';
           button.dataset.themeCurrent = theme;
           button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
-
         }
       };
 

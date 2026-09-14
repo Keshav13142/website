@@ -20,26 +20,43 @@ const readingMinutes = getReadingMinutes(post.body ?? '');
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="page-content blog-entry">
-    <a class="back-link" href="/blog"><span aria-hidden="true">←</span> Blogs</a>
+    <a class="back-link" href="/blog">
+      <span aria-hidden="true">←</span> Blogs
+    </a>
     <h1>{post.data.title}</h1>
     <p class="entry-meta">
-      <time datetime={post.data.publishedDate.toISOString()}>Published {formatShortDate(post.data.publishedDate)}</time>
-      {post.data.updatedDate && <time datetime={post.data.updatedDate.toISOString()}>Updated {formatShortDate(post.data.updatedDate)}</time>}
+      <time datetime={post.data.publishedDate.toISOString()}>
+        Published {formatShortDate(post.data.publishedDate)}
+      </time>
+      {post.data.updatedDate && (
+        <time datetime={post.data.updatedDate.toISOString()}>
+          Updated {formatShortDate(post.data.updatedDate)}
+        </time>
+      )}
       <span>{readingMinutes} min read</span>
     </p>
     <p class="description">{post.data.description}</p>
-    <div class="entry-content"><Content /></div>
+    <div class="entry-content">
+      <Content />
+    </div>
     {(previous || next) && (
       <nav class="entry-navigation" aria-label="Adjacent blog posts">
         {previous && (
           <a class="entry-navigation-link" href={`/blog/${previous.data.slug}/`}>
-            <span>Previous <span class="visually-hidden">post:</span></span>
+            <span>
+              Previous <span class="visually-hidden">post:</span>
+            </span>
             <strong>{previous.data.title}</strong>
           </a>
         )}
         {next && (
-          <a class="entry-navigation-link entry-navigation-link--next" href={`/blog/${next.data.slug}/`}>
-            <span>Next <span class="visually-hidden">post:</span></span>
+          <a
+            class="entry-navigation-link entry-navigation-link--next"
+            href={`/blog/${next.data.slug}/`}
+          >
+            <span>
+              Next <span class="visually-hidden">post:</span>
+            </span>
             <strong>{next.data.title}</strong>
           </a>
         )}

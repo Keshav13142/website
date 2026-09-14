@@ -18,8 +18,12 @@ const posts = (await getPublishedPosts()).slice(0, 4);
 
   <section class="home-section" aria-labelledby="work-heading">
     <div class="section-title-row">
-      <h2 class="section-heading" id="work-heading">Work</h2>
-      <a class="section-link" href="/work">All experience</a>
+      <h2 class="section-heading" id="work-heading">
+        Work
+      </h2>
+      <a class="section-link" href="/work">
+        All experience
+      </a>
     </div>
     <ExperienceList entries={experience.slice(0, 3)} presentation="compact" />
   </section>
@@ -27,14 +31,20 @@ const posts = (await getPublishedPosts()).slice(0, 4);
   {posts.length > 0 && (
     <section class="home-section recent-posts" aria-labelledby="blogs-heading">
       <div class="section-title-row">
-        <h2 class="section-heading" id="blogs-heading">Blogs</h2>
-        <a class="section-link" href="/blog">All posts</a>
+        <h2 class="section-heading" id="blogs-heading">
+          Blogs
+        </h2>
+        <a class="section-link" href="/blog">
+          All posts
+        </a>
       </div>
       <ul class="compact-post-list">
         {posts.map((post) => (
           <li>
             <a href={`/blog/${post.data.slug}/`}>
-              <time datetime={post.data.publishedDate.toISOString()}>{formatShortDate(post.data.publishedDate)}</time>
+              <time datetime={post.data.publishedDate.toISOString()}>
+                {formatShortDate(post.data.publishedDate)}
+              </time>
               <span>{post.data.title}</span>
             </a>
           </li>
@@ -44,19 +54,35 @@ const posts = (await getPublishedPosts()).slice(0, 4);
   )}
 
   <section class="home-section" aria-labelledby="tools-heading">
-    <h2 class="section-heading" id="tools-heading">Tools</h2>
+    <h2 class="section-heading" id="tools-heading">
+      Tools
+    </h2>
     <ul class="tools">
-      {presentation.tools.map((tool) => <li>{tool}</li>)}
+      {presentation.tools.map((tool) => (
+        <li>{tool}</li>
+      ))}
     </ul>
   </section>
 
   <section class="home-section links-section" aria-labelledby="links-heading">
-    <h2 class="section-heading" id="links-heading">Links</h2>
+    <h2 class="section-heading" id="links-heading">
+      Links
+    </h2>
     <p>{presentation.contact}</p>
     <ul>
-      <li><a href={`mailto:${site.email}`}>Email</a></li>
-      <li><a href={site.linkedIn} rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
-      <li><a href={site.codeberg} rel="me noopener noreferrer" target="_blank">Codeberg</a></li>
+      <li>
+        <a href={`mailto:${site.email}`}>Email</a>
+      </li>
+      <li>
+        <a href={site.linkedIn} rel="me noopener noreferrer" target="_blank">
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={site.codeberg} rel="me noopener noreferrer" target="_blank">
+          Codeberg
+        </a>
+      </li>
     </ul>
   </section>
 </article>

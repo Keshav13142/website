@@ -12,6 +12,7 @@ steps:
       - vp test
       - vp run framework-check
       - vp run styles
+      - vp run format:astro
       - SITE_URL=https://keshav11.dev vp run build
 
   deploy:

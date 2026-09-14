@@ -2,9 +2,13 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   staged: {
+    "*.astro": "prettier --write",
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    ignorePatterns: ["**/*.astro"],
+    sortPackageJson: {},
+  },
   test: {
     environment: "node",
   },
@@ -173,6 +177,7 @@ export default defineConfig({
       },
     ],
     options: {
+      reportUnusedDisableDirectives: "error",
       typeAware: true,
       typeCheck: true,
     },

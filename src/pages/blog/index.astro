@@ -8,25 +8,62 @@ const posts = await getPublishedPosts();
 
 <BaseLayout title="Blog" description="Blogs by Keshav S.">
   <section class="page-content blog-index" aria-labelledby="blog-title">
-    <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
+    <a class="back-link" href="/">
+      <span aria-hidden="true">←</span> Home
+    </a>
     <h1 id="blog-title">Blogs</h1>
     <p class="blog-keyboard-help">
-      <button class="search-trigger" type="button" data-search-trigger aria-controls="blog-search">press <kbd>/</kbd><span>to search</span></button><span class="search-trigger-separator" aria-hidden="true"> · </span><kbd>j</kbd>/<kbd>k</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> navigate · <kbd>Enter</kbd> opens · <kbd>Esc</kbd> exits or clears
+      <button class="search-trigger" type="button" data-search-trigger aria-controls="blog-search">
+        press <kbd>/</kbd>
+        <span>to search</span>
+      </button>
+      <span class="search-trigger-separator" aria-hidden="true">
+        {' '}
+        ·{' '}
+      </span>
+      <kbd>j</kbd>/<kbd>k</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> navigate · <kbd>Enter</kbd> opens ·{' '}
+      <kbd>Esc</kbd> exits or clears
     </p>
     <form class="search" action="/blog" method="get" role="search" data-search-open="false" hidden>
-      <label class="visually-hidden" for="blog-search">Search posts</label>
+      <label class="visually-hidden" for="blog-search">
+        Search posts
+      </label>
       <div class="search-fields">
-        <span class="search-prompt" aria-hidden="true">/</span>
-        <input id="blog-search" name="q" type="search" autocomplete="off" placeholder="search posts…" />
+        <span class="search-prompt" aria-hidden="true">
+          /
+        </span>
+        <input
+          id="blog-search"
+          name="q"
+          type="search"
+          autocomplete="off"
+          placeholder="search posts…"
+        />
         <p data-search-status aria-live="polite" hidden></p>
       </div>
     </form>
-    <noscript><style>.search-trigger, .search-trigger-separator { display: none; }</style><p class="search-note">Search needs JavaScript. Use your browser’s find feature to look through published posts.</p></noscript>
+    <noscript>
+      <style>
+        .search-trigger,
+        .search-trigger-separator {
+          display: none;
+        }
+      </style>
+      <p class="search-note">
+        Search needs JavaScript. Use your browser’s find feature to look through published posts.
+      </p>
+    </noscript>
     <ul class="post-list" data-post-list tabindex="-1" aria-label="Blog posts">
       {posts.map((post) => (
-        <li id={`post-${post.data.slug}`} data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
+        <li
+          id={`post-${post.data.slug}`}
+          data-post
+          data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}
+        >
           <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
-            <time datetime={post.data.publishedDate.toISOString()}>{formatShortDate(post.data.publishedDate)}</time>
+            <time datetime={post.data.publishedDate.toISOString()}>
+              {formatShortDate(post.data.publishedDate)}
+            </time>
             <div>
               <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>
@@ -37,145 +74,169 @@ const posts = await getPublishedPosts();
     </ul>
   </section>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('.search');
-  const search = document.querySelector<HTMLInputElement>('#blog-search');
-  const trigger = document.querySelector<HTMLButtonElement>('[data-search-trigger]');
-  const status = document.querySelector<HTMLElement>('[data-search-status]');
-  const list = document.querySelector<HTMLUListElement>('[data-post-list]');
-  const posts = [...document.querySelectorAll<HTMLLIElement>('[data-post]')];
-  let selectedIndex: number | null = null;
-  let debounce: number | undefined;
+  <script>
+    import { hasShortcutModifier } from '@/lib/keyboard';
 
-  document.documentElement.classList.add('blog-search-ready');
-  if (form) form.hidden = false;
+    const form = document.querySelector<HTMLFormElement>('.search');
+    const search = document.querySelector<HTMLInputElement>('#blog-search');
+    const trigger = document.querySelector<HTMLButtonElement>('[data-search-trigger]');
+    const status = document.querySelector<HTMLElement>('[data-search-status]');
+    const list = document.querySelector<HTMLUListElement>('[data-post-list]');
+    const posts = [...document.querySelectorAll<HTMLLIElement>('[data-post]')];
+    let selectedIndex: number | null = null;
+    let debounce: number | undefined;
 
-  const visiblePosts = () => posts.filter((post) => !post.hidden);
-  const focusList = () => list?.focus({ preventScroll: true });
-  const isSearchFocused = () => document.activeElement === search;
-  const isSearchTrigger = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('[data-search-trigger]'));
-  const isEditable = (target: EventTarget | null) => {
-    if (!(target instanceof Element)) return false;
-    return target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') || Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'));
-  };
+    document.documentElement.classList.add('blog-search-ready');
+    if (form) form.hidden = false;
 
-  const setOpen = (open: boolean) => {
-    if (!form) return;
-    form.dataset.searchOpen = String(open);
-  };
+    const visiblePosts = () => posts.filter((post) => !post.hidden);
+    const focusList = () => list?.focus({ preventScroll: true });
+    const isSearchFocused = () => document.activeElement === search;
+    const isSearchTrigger = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('[data-search-trigger]'));
+    const isEditable = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return false;
+      return (
+        target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') ||
+        Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'))
+      );
+    };
 
-  const setSelected = (index: number | null, scroll = false) => {
-    const visible = visiblePosts();
-    selectedIndex = index === null || visible.length === 0 ? null : ((index % visible.length) + visible.length) % visible.length;
-    for (const post of posts) {
-      delete post.dataset.selected;
-      post.removeAttribute('aria-current');
-    }
-    if (selectedIndex === null) return;
-    const selected = visible[selectedIndex];
-    selected.dataset.selected = 'true';
-    selected.setAttribute('aria-current', 'true');
-    if (scroll) selected.scrollIntoView({ block: 'nearest' });
-  };
+    const setOpen = (open: boolean) => {
+      if (!form) return;
+      form.dataset.searchOpen = String(open);
+    };
 
-  const update = (value: string, replace = true) => {
-    const query = value.trim();
-    const matches = posts.filter((post) => post.dataset.searchable?.includes(query.toLowerCase()) ?? false);
-    for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
-    if (status) {
-      const message = query && matches.length > 0
-        ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-        : query
-          ? 'No matches'
-          : posts.length === 0
-            ? 'No posts yet'
-            : '';
-      status.textContent = message;
-      status.hidden = message.length === 0;
-    }
-    setSelected(query && matches.length > 0 ? 0 : null);
-    if (replace) {
-      const url = new URL(window.location.href);
-      if (query) url.searchParams.set('q', query);
-      else url.searchParams.delete('q');
-      history.replaceState(null, '', url);
-    }
-  };
-
-  const moveSelection = (direction: number) => {
-    const visible = visiblePosts();
-    if (visible.length === 0) return;
-    setSelected(selectedIndex === null ? (direction > 0 ? 0 : visible.length - 1) : selectedIndex + direction, true);
-  };
-
-  const openSearch = () => {
-    setOpen(true);
-    search?.focus();
-  };
-
-  const openSelected = () => {
-    if (selectedIndex === null) return;
-    const selected = visiblePosts()[selectedIndex];
-    const link = selected?.querySelector<HTMLAnchorElement>('a');
-    if (link) window.location.assign(link.href);
-  };
-
-  if (search) {
-    const restoredQuery = new URL(window.location.href).searchParams.get('q') ?? '';
-    search.value = restoredQuery;
-    update(restoredQuery, false);
-    setOpen(restoredQuery.length > 0);
-    search.addEventListener('input', () => {
-      window.clearTimeout(debounce);
-      debounce = window.setTimeout(() => update(search.value), 200);
-    });
-    search.addEventListener('focus', () => setOpen(true));
-  }
-
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    openSelected();
-  });
-
-  trigger?.addEventListener('click', openSearch);
-
-  window.addEventListener('keydown', (event) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    const key = event.key;
-    const editable = isEditable(event.target);
-    if (key === '/' && !editable) {
-      event.preventDefault();
-      openSearch();
-      return;
-    }
-    if (key === 'Escape') {
-      if (isSearchFocused()) {
-        event.preventDefault();
-        setOpen(false);
-        focusList();
-        return;
+    const setSelected = (index: number | null, scroll = false) => {
+      const visible = visiblePosts();
+      selectedIndex =
+        index === null || visible.length === 0
+          ? null
+          : ((index % visible.length) + visible.length) % visible.length;
+      for (const post of posts) {
+        delete post.dataset.selected;
+        post.removeAttribute('aria-current');
       }
-      if (selectedIndex !== null || list?.contains(document.activeElement)) {
-        event.preventDefault();
+      if (selectedIndex === null) return;
+      const selected = visible[selectedIndex];
+      if (!selected) return;
+      selected.dataset.selected = 'true';
+      selected.setAttribute('aria-current', 'true');
+      if (scroll) selected.scrollIntoView({ block: 'nearest' });
+    };
+
+    const update = (value: string, replace = true) => {
+      const query = value.trim();
+      const matches = posts.filter(
+        (post) => post.dataset.searchable?.includes(query.toLowerCase()) ?? false,
+      );
+      for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
+      if (status) {
+        const message =
+          query && matches.length > 0
+            ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
+            : query
+              ? 'No matches'
+              : posts.length === 0
+                ? 'No posts yet'
+                : '';
+        status.textContent = message;
+        status.hidden = message.length === 0;
+      }
+      setSelected(query && matches.length > 0 ? 0 : null);
+      if (replace) {
+        const url = new URL(window.location.href);
+        if (query) url.searchParams.set('q', query);
+        else url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+      }
+    };
+
+    const moveSelection = (direction: number) => {
+      const visible = visiblePosts();
+      if (visible.length === 0) return;
+      setSelected(
+        selectedIndex === null
+          ? direction > 0
+            ? 0
+            : visible.length - 1
+          : selectedIndex + direction,
+        true,
+      );
+    };
+
+    const openSearch = () => {
+      setOpen(true);
+      search?.focus();
+    };
+
+    const openSelected = () => {
+      if (selectedIndex === null) return;
+      const selected = visiblePosts()[selectedIndex];
+      const link = selected?.querySelector<HTMLAnchorElement>('a');
+      if (link) window.location.assign(link.href);
+    };
+
+    if (search) {
+      const restoredQuery = new URL(window.location.href).searchParams.get('q') ?? '';
+      search.value = restoredQuery;
+      update(restoredQuery, false);
+      setOpen(restoredQuery.length > 0);
+      search.addEventListener('input', () => {
         window.clearTimeout(debounce);
-        if (search) search.value = '';
-        update('');
-        setOpen(false);
-        focusList();
-      }
-      return;
+        debounce = window.setTimeout(() => update(search.value), 200);
+      });
+      search.addEventListener('focus', () => setOpen(true));
     }
-    const down = key === 'ArrowDown' || (key.toLowerCase() === 'j' && !editable);
-    const up = key === 'ArrowUp' || (key.toLowerCase() === 'k' && !editable);
-    if ((down || up) && (!editable || isSearchFocused())) {
-      event.preventDefault();
-      moveSelection(down ? 1 : -1);
-      return;
-    }
-    if (key === 'Enter' && (isSearchFocused() || (!editable && !isSearchTrigger(event.target))) && selectedIndex !== null) {
+
+    form?.addEventListener('submit', (event) => {
       event.preventDefault();
       openSelected();
-    }
-  });
-</script>
+    });
+
+    trigger?.addEventListener('click', openSearch);
+
+    window.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || hasShortcutModifier(event)) return;
+      const key = event.key;
+      const editable = isEditable(event.target);
+      if (key === '/' && !editable) {
+        event.preventDefault();
+        openSearch();
+        return;
+      }
+      if (key === 'Escape') {
+        if (isSearchFocused()) {
+          event.preventDefault();
+          setOpen(false);
+          focusList();
+          return;
+        }
+        if (selectedIndex !== null || list?.contains(document.activeElement)) {
+          event.preventDefault();
+          window.clearTimeout(debounce);
+          if (search) search.value = '';
+          update('');
+          setOpen(false);
+          focusList();
+        }
+        return;
+      }
+      const down = key === 'ArrowDown' || (key.toLowerCase() === 'j' && !editable);
+      const up = key === 'ArrowUp' || (key.toLowerCase() === 'k' && !editable);
+      if ((down || up) && (!editable || isSearchFocused())) {
+        event.preventDefault();
+        moveSelection(down ? 1 : -1);
+        return;
+      }
+      if (
+        key === 'Enter' &&
+        (isSearchFocused() || (!editable && !isSearchTrigger(event.target))) &&
+        selectedIndex !== null
+      ) {
+        event.preventDefault();
+        openSelected();
+      }
+    });
+  </script>
 </BaseLayout>
