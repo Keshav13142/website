@@ -7,6 +7,7 @@ const posts = await getPublishedPosts();
 
 <BaseLayout title="Blog" description="Blogs by Keshav S.">
   <section class="page-content blog-index" aria-labelledby="blog-title">
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
     <h1 id="blog-title">Blogs</h1>
     <p>Posts will show up here when I have something worth sharing.</p>
     <form class="search" action="/blog" method="get" role="search" data-search-open="false" hidden>

@@ -38,7 +38,7 @@ All committed non-draft Markdown becomes public. Keep unpublished work out of th
 
 The header exposes `[h] home`, `[b] blogs`, and `[w] work`; those keys navigate when focus is not in an editable control or a modified shortcut. The theme button uses original inline sun/moon SVGs and remains available by Tab/Enter.
 
-On `/blog`, `/` opens the floating search. Arrow keys move through results anywhere on the page; `j` and `k` do the same when search is not focused. Enter opens the selected post. Escape leaves an input query applied while moving to results, or clears an existing result selection/filter. Standard keyboard and pointer navigation remain available.
+On `/blog`, `/` opens the floating search. Arrow keys move through results anywhere on the page; `j` and `k` do the same when search is not focused. Enter opens the selected post. Escape leaves an input query applied while moving to results, or clears an existing result selection/filter. Each article has deterministic links back to Blogs and to adjacent published posts. Standard keyboard and pointer navigation remain available.
 
 ## Delivery
 
@@ -58,3 +58,7 @@ The local deploy command uses pinned Wrangler and needs `CLOUDFLARE_ACCOUNT_ID` 
 ## License
 
 Current original repository material is available under the [MIT License](LICENSE.md).
+
+## Design inspiration
+
+The developer-notes visual direction is an original adaptation inspired by [nexxeln/nexxel.dev](https://github.com/nexxeln/nexxel.dev) and [nexxel.dev](https://www.nexxel.dev/). No source, assets, copy, or identity material was copied, and this reference does not imply endorsement.
