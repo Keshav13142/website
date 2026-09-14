@@ -1,40 +1,78 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedPosts } from '../../lib/blog';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@/lib/blog';
 
 const posts = await getPublishedPosts();
 ---
 
-<BaseLayout title="Blog" description="Notes from Keshav S.">
+<BaseLayout title="Blog" description="Blogs by Keshav S.">
   <section class="page-content blog-index" aria-labelledby="blog-title">
-    <h1 id="blog-title">Blog</h1>
-    <p>Notes will show up here when I have something worth sharing.</p>
-    <form class="search" action="/blog" method="get" role="search">
-      <label for="blog-search">Search posts</label>
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
+    <h1 id="blog-title">Blogs</h1>
+    <p>Posts will show up here when I have something worth sharing.</p>
+    <form class="search" action="/blog" method="get" role="search" data-search-open="false" hidden>
+      <label for="blog-search"><span aria-hidden="true">/</span> Search posts</label>
       <div class="search-fields">
-        <input id="blog-search" name="q" type="search" autocomplete="off" />
-        <button type="button" data-clear-search hidden>Clear search</button>
+        <input id="blog-search" name="q" type="search" autocomplete="off" placeholder="search posts…" />
+        <button type="button" data-clear-search hidden>Clear</button>
       </div>
     </form>
     <noscript><p class="search-note">Search needs JavaScript. Use your browser’s find feature to look through published posts.</p></noscript>
     <p data-search-status aria-live="polite"></p>
-    <ul class="post-list" data-post-list>
+    <ul class="post-list" data-post-list tabindex="-1" aria-label="Blog posts">
       {posts.map((post) => (
-        <li data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
-          <a href={`/blog/${post.data.slug}/`}><h2>{post.data.title}</h2></a>
-          <p>{post.data.description}</p>
-          <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+        <li id={`post-${post.data.slug}`} data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
+          <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
+            <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase()}</time>
+            <div>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </div>
+          </a>
         </li>
       ))}
     </ul>
   </section>
 
 <script>
+  const form = document.querySelector<HTMLFormElement>('.search');
   const search = document.querySelector<HTMLInputElement>('#blog-search');
   const clear = document.querySelector<HTMLButtonElement>('[data-clear-search]');
   const status = document.querySelector<HTMLElement>('[data-search-status]');
-  const posts = [...document.querySelectorAll<HTMLElement>('[data-post]')];
+  const list = document.querySelector<HTMLUListElement>('[data-post-list]');
+  const posts = [...document.querySelectorAll<HTMLLIElement>('[data-post]')];
+  let selectedIndex: number | null = null;
   let debounce: number | undefined;
+
+  document.documentElement.classList.add('blog-search-ready');
+  if (form) form.hidden = false;
+
+  const visiblePosts = () => posts.filter((post) => !post.hidden);
+  const focusList = () => list?.focus({ preventScroll: true });
+  const isSearchFocused = () => document.activeElement === search;
+  const isEditable = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return false;
+    return target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') || Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'));
+  };
+
+  const setOpen = (open: boolean) => {
+    if (!form) return;
+    form.dataset.searchOpen = String(open);
+  };
+
+  const setSelected = (index: number | null, scroll = false) => {
+    const visible = visiblePosts();
+    selectedIndex = index === null || visible.length === 0 ? null : ((index % visible.length) + visible.length) % visible.length;
+    for (const post of posts) {
+      delete post.dataset.selected;
+      post.removeAttribute('aria-current');
+    }
+    if (selectedIndex === null) return;
+    const selected = visible[selectedIndex];
+    selected.dataset.selected = 'true';
+    selected.setAttribute('aria-current', 'true');
+    if (scroll) selected.scrollIntoView({ block: 'nearest' });
+  };
 
   const update = (value: string, replace = true) => {
     const query = value.trim();
@@ -47,6 +85,7 @@ const posts = await getPublishedPosts();
       else if (posts.length === 0) status.textContent = 'No published posts yet.';
       else status.textContent = '';
     }
+    setSelected(query && matches.length > 0 ? 0 : null);
     if (replace) {
       const url = new URL(window.location.href);
       if (query) url.searchParams.set('q', query);
@@ -55,26 +94,85 @@ const posts = await getPublishedPosts();
     }
   };
 
+  const moveSelection = (direction: number) => {
+    const visible = visiblePosts();
+    if (visible.length === 0) return;
+    setSelected(selectedIndex === null ? (direction > 0 ? 0 : visible.length - 1) : selectedIndex + direction, true);
+  };
+
+  const openSearch = () => {
+    setOpen(true);
+    search?.focus();
+  };
+
+  const openSelected = () => {
+    if (selectedIndex === null) return;
+    const selected = visiblePosts()[selectedIndex];
+    const link = selected?.querySelector<HTMLAnchorElement>('a');
+    if (link) window.location.assign(link.href);
+  };
+
   if (search) {
     const restoredQuery = new URL(window.location.href).searchParams.get('q') ?? '';
     search.value = restoredQuery;
     update(restoredQuery, false);
+    setOpen(restoredQuery.length > 0);
     search.addEventListener('input', () => {
       window.clearTimeout(debounce);
       debounce = window.setTimeout(() => update(search.value), 200);
     });
-    search.form?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      window.clearTimeout(debounce);
-      update(search.value);
-    });
+    search.addEventListener('focus', () => setOpen(true));
   }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    openSelected();
+  });
 
   clear?.addEventListener('click', () => {
     window.clearTimeout(debounce);
     if (search) search.value = '';
     update('');
-    search?.focus();
+    openSearch();
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key;
+    const editable = isEditable(event.target);
+    if (key === '/' && !editable) {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+    if (key === 'Escape') {
+      if (isSearchFocused()) {
+        event.preventDefault();
+        setOpen(false);
+        focusList();
+        return;
+      }
+      if (selectedIndex !== null || list?.contains(document.activeElement)) {
+        event.preventDefault();
+        window.clearTimeout(debounce);
+        if (search) search.value = '';
+        update('');
+        setOpen(false);
+        focusList();
+      }
+      return;
+    }
+    const down = key === 'ArrowDown' || (key.toLowerCase() === 'j' && !editable);
+    const up = key === 'ArrowUp' || (key.toLowerCase() === 'k' && !editable);
+    if ((down || up) && (!editable || isSearchFocused())) {
+      event.preventDefault();
+      moveSelection(down ? 1 : -1);
+      return;
+    }
+    if (key === 'Enter' && (isSearchFocused() || !editable) && selectedIndex !== null) {
+      event.preventDefault();
+      openSelected();
+    }
   });
 </script>
 </BaseLayout>

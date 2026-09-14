@@ -1,6 +1,5 @@
 ---
-import { profile } from '../data/profile';
-import { site } from '../data/site';
+import { profile } from '@/data/profile';
 import ThemeControl from './ThemeControl.astro';
 
 interface Props {
@@ -8,51 +7,36 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const blogIsCurrent = currentPath === '/blog' || currentPath.startsWith('/blog/');
+const pageIsCurrent = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(`${path}/`));
 ---
 
 <header class="site-header">
   <a class="wordmark" href="/" aria-label={profile.name}>KS</a>
   <nav class="header-actions" aria-label="Main navigation">
-    <a class="blog-link" href="/blog" aria-current={blogIsCurrent ? 'page' : undefined}>Blog</a>
-    <a
-      aria-describedby="linkedin-tooltip"
-      aria-label="LinkedIn profile"
-      class="icon-link"
-      href={site.linkedIn}
-      rel="me noopener noreferrer"
-      target="_blank"
-    >
-      <span class="social-mark social-mark--linkedin" aria-hidden="true"></span>
-      <span class="tooltip" id="linkedin-tooltip" role="tooltip">LinkedIn profile</span>
-    </a>
-    <a
-      aria-describedby="codeberg-tooltip"
-      aria-label="Codeberg profile"
-      class="icon-link"
-      href={site.codeberg}
-      rel="me noopener noreferrer"
-      target="_blank"
-    >
-      <span class="social-mark social-mark--git" aria-hidden="true"></span>
-      <span class="tooltip" id="codeberg-tooltip" role="tooltip">Codeberg profile</span>
-    </a>
+    <a href="/" aria-current={pageIsCurrent('/') ? 'page' : undefined}><span aria-hidden="true">[h]</span> home</a>
+    <a href="/blog" aria-current={pageIsCurrent('/blog') ? 'page' : undefined}><span aria-hidden="true">[b]</span> blogs</a>
+    <a href="/work" aria-current={pageIsCurrent('/work') ? 'page' : undefined}><span aria-hidden="true">[w]</span> work</a>
     <ThemeControl />
   </nav>
 </header>
 
 <script>
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.icon-link')) {
-    link.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        link.dataset.tooltipDismissed = 'true';
-      }
-    });
-    link.addEventListener('focus', () => {
-      delete link.dataset.tooltipDismissed;
-    });
-    link.addEventListener('pointerleave', () => {
-      delete link.dataset.tooltipDismissed;
-    });
-  }
+  const isEditable = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return false;
+
+    return target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') || Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'));
+  };
+
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || isEditable(event.target)) return;
+
+    const destinations: Record<string, string> = { h: '/', b: '/blog', w: '/work' };
+
+    const destination = destinations[event.key.toLowerCase()];
+    if (!destination) return;
+
+    event.preventDefault();
+
+    window.location.assign(destination);
+  });
 </script>

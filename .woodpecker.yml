@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Keshav S
-#
-# SPDX-License-Identifier: MIT
-
 when:
   event: [pull_request, push]
 
@@ -14,15 +10,9 @@ steps:
       - bun run check
       - SITE_URL=https://profile.keshav11.dev bun run build
 
-  reuse:
-    image: python:3.14.2-alpine3.22
-    commands:
-      - pip install --no-cache-dir reuse==6.2.0
-      - reuse lint
-
   deploy:
     image: oven/bun:1.4.0
-    depends_on: [verify, reuse]
+    depends_on: [verify]
     when:
       event: push
       branch: main
