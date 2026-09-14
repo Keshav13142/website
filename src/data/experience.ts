@@ -26,7 +26,6 @@ export const experience: readonly Experience[] = [
     role: "Full Stack Developer Intern",
     start: "June 2022",
     end: "April 2023",
-    description:
-      "Built a responsive full-stack clinical platform for care providers and patients.",
+    description: "Built a responsive full-stack clinical platform for care providers and patients.",
   },
 ] as const;

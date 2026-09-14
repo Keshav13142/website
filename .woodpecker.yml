@@ -5,10 +5,14 @@ steps:
   verify:
     image: oven/bun:1.4.0
     commands:
-      - bun install --frozen-lockfile
-      - bun run lint
-      - bun run check
-      - SITE_URL=https://profile.keshav11.dev bun run build
+      - VP_VERSION=0.3.1 VP_NODE_MANAGER=no curl -fsSL https://vite.plus | bash
+      - export PATH="$HOME/.local/share/vite-plus/bin:$PATH"
+      - vp install --frozen-lockfile
+      - vp check
+      - vp test
+      - vp run framework-check
+      - vp run styles
+      - SITE_URL=https://profile.keshav11.dev vp run build
 
   deploy:
     image: oven/bun:1.4.0
@@ -22,6 +26,8 @@ steps:
       CLOUDFLARE_API_TOKEN:
         from_secret: CLOUDFLARE_API_TOKEN
     commands:
-      - bun install --frozen-lockfile
-      - SITE_URL=https://profile.keshav11.dev bun run build
-      - bun run deploy
+      - VP_VERSION=0.3.1 VP_NODE_MANAGER=no curl -fsSL https://vite.plus | bash
+      - export PATH="$HOME/.local/share/vite-plus/bin:$PATH"
+      - vp install --frozen-lockfile
+      - SITE_URL=https://profile.keshav11.dev vp run build
+      - vp run deploy

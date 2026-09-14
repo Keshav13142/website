@@ -5,15 +5,17 @@ A small public static personal website built with Astro, TypeScript, plain CSS, 
 ## Run and check
 
 ```bash
-bun install --frozen-lockfile
-bun run dev
-bun run lint
-bun run check
-bun run build
-bun run preview
+vp install
+vp run dev
+vp check
+vp test
+vp run framework-check
+vp run styles
+SITE_URL=https://profile.keshav11.dev vp run build
+vp run preview
 ```
 
-`bun run build` deletes `dist/` before creating the public static artifact. Set the non-secret `SITE_URL=https://profile.keshav11.dev` in `.env` for canonical URLs and the sitemap.
+Vite+ manages the runtime and package-manager commands while Bun remains the declared package manager. `vp check` owns formatting, JavaScript/TypeScript linting, and Vite+ type checks; `vp run framework-check` retains Astro and strict TypeScript validation, while `vp run styles` retains Stylelint because Vite+ does not provide equivalent CSS semantic linting. `vp run build` runs the Astro-specific clean build and deletes `dist/` before creating the public static artifact. Set the non-secret `SITE_URL=https://profile.keshav11.dev` in `.env` for canonical URLs and the sitemap.
 
 ## Write a post
 
@@ -44,16 +46,20 @@ On `/blog`, `/` opens the floating search. Arrow keys move through results anywh
 
 `main` is production source of truth. Create a feature branch from `main`, commit and push it, open a pull request, review it, then merge when satisfied. Codeberg branch protection is enabled outside this repository: it requires PRs, blocks direct and force pushes to `main`, requires successful checks, and retains the solo manual review step.
 
-The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It runs frozen install, lint, Astro/TypeScript checks, and a clean build for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
+The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It installs pinned Vite+ `0.3.1`, runs frozen Vite+ install, `vp check`, `vp test`, Astro/TypeScript and Stylelint validation, and the clean Astro build for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
 
 Until hosted CI is active, deploy manually after the same local checks:
 
 ```bash
-SITE_URL=https://profile.keshav11.dev bun run build
-bun run deploy
+SITE_URL=https://profile.keshav11.dev vp run build
+vp run deploy
 ```
 
 The local deploy command uses pinned Wrangler and needs `CLOUDFLARE_ACCOUNT_ID` plus `CLOUDFLARE_API_TOKEN` in your shell environment. Never add either to `.env`, commits, issues, or pull requests.
+
+### Astro build note
+
+`vp build` is Vite’s built-in application build and does not currently drive Astro’s route compiler; in an Astro project it fails because there is no root `index.html`. Use `vp run build` for this project’s Astro production build. This is tracked as an upstream Astro/Vite+ integration limitation, not replaced with a fake Vite output.
 
 ## License
 

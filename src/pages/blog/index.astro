@@ -9,16 +9,20 @@ const posts = await getPublishedPosts();
   <section class="page-content blog-index" aria-labelledby="blog-title">
     <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
     <h1 id="blog-title">Blogs</h1>
-    <p>Posts will show up here when I have something worth sharing.</p>
+    <p class="blog-intro">Posts will show up here when I have something worth sharing.</p>
+    <p class="blog-keyboard-help">
+      <kbd>/</kbd> search · <kbd>j</kbd>/<kbd>k</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> navigate · <kbd>Enter</kbd> opens · <kbd>Esc</kbd> exits or clears
+    </p>
     <form class="search" action="/blog" method="get" role="search" data-search-open="false" hidden>
-      <label for="blog-search"><span aria-hidden="true">/</span> Search posts</label>
+      <label class="visually-hidden" for="blog-search">Search posts</label>
       <div class="search-fields">
+        <span class="search-prompt" aria-hidden="true">/</span>
         <input id="blog-search" name="q" type="search" autocomplete="off" placeholder="search posts…" />
-        <button type="button" data-clear-search hidden>Clear</button>
+        <button type="button" data-clear-search hidden aria-label="Clear search">Clear</button>
       </div>
     </form>
     <noscript><p class="search-note">Search needs JavaScript. Use your browser’s find feature to look through published posts.</p></noscript>
-    <p data-search-status aria-live="polite"></p>
+    <p data-search-status aria-live="polite" hidden></p>
     <ul class="post-list" data-post-list tabindex="-1" aria-label="Blog posts">
       {posts.map((post) => (
         <li id={`post-${post.data.slug}`} data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
@@ -80,10 +84,15 @@ const posts = await getPublishedPosts();
     for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
     if (clear) clear.hidden = value.length === 0;
     if (status) {
-      if (query && matches.length > 0) status.textContent = `${matches.length} ${matches.length === 1 ? 'post' : 'posts'} found.`;
-      else if (query) status.textContent = `No posts match ‘${query}’.`;
-      else if (posts.length === 0) status.textContent = 'No published posts yet.';
-      else status.textContent = '';
+      const message = query && matches.length > 0
+        ? `${matches.length} ${matches.length === 1 ? 'post' : 'posts'} found.`
+        : query
+          ? `No posts match ‘${query}’.`
+          : posts.length === 0
+            ? 'No published posts yet.'
+            : '';
+      status.textContent = message;
+      status.hidden = message.length === 0;
     }
     setSelected(query && matches.length > 0 ? 0 : null);
     if (replace) {

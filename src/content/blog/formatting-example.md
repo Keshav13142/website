@@ -26,11 +26,11 @@ This is a deliberately practical reference, not a personal story. It shows the e
 
 ### A table
 
-| Element | Use it for | Mobile behaviour |
-| --- | --- | --- |
-| Heading | A new idea | Wraps naturally |
-| Table | A compact comparison | Scrolls within the article |
-| Code | A concrete example | Scrolls within the article |
+| Element | Use it for           | Mobile behaviour           |
+| ------- | -------------------- | -------------------------- |
+| Heading | A new idea           | Wraps naturally            |
+| Table   | A compact comparison | Scrolls within the article |
+| Code    | A concrete example   | Scrolls within the article |
 
 ### A Java example
 
