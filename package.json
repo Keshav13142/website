@@ -10,7 +10,7 @@
     "build": "bun scripts/build.ts",
     "preview": "astro preview",
     "deploy": "wrangler pages deploy dist --project-name=my-website --branch=main",
-    "prepare": "vp config"
+    "prepare": "vp config && astro sync"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

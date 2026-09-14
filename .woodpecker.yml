@@ -12,7 +12,7 @@ steps:
       - vp test
       - vp run framework-check
       - vp run styles
-      - SITE_URL=https://profile.keshav11.dev vp run build
+      - SITE_URL=https://keshav11.dev vp run build
 
   deploy:
     image: oven/bun:1.4.0
@@ -29,5 +29,5 @@ steps:
       - curl -fsSL https://vite.plus | VP_VERSION=0.3.1 VP_NODE_MANAGER=no bash
       - export PATH="$HOME/.local/share/vite-plus/bin:$PATH"
       - vp install --frozen-lockfile
-      - SITE_URL=https://profile.keshav11.dev vp run build
+      - SITE_URL=https://keshav11.dev vp run build
       - vp run deploy
