@@ -1,8 +1,9 @@
 ---
-import { presentation } from '../data/presentation';
-import { profile } from '../data/profile';
-import { site } from '../data/site';
-import { getPublishedPosts } from '../lib/blog';
+import { experience } from '@/data/experience';
+import { presentation } from '@/data/presentation';
+import { profile } from '@/data/profile';
+import { site } from '@/data/site';
+import { getPublishedPosts } from '@/lib/blog';
 
 const posts = (await getPublishedPosts()).slice(0, 4);
 const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
@@ -14,11 +15,26 @@ const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short
     <p class="intro">{presentation.summary}</p>
   </header>
 
+  <section class="home-section" aria-labelledby="work-heading">
+    <div class="section-title-row">
+      <h2 class="section-heading" id="work-heading">Work</h2>
+      <a class="section-link" href="/work">All experience</a>
+    </div>
+    <ol class="work-list">
+      {experience.slice(0, 3).map((entry) => (
+        <li>
+          <p class="work-dates">{entry.start} — {entry.end}</p>
+          <p><strong>{entry.company}</strong> <span aria-hidden="true">/</span> {entry.role}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   {posts.length > 0 && (
-    <section class="home-section recent-posts" aria-labelledby="notes-heading">
+    <section class="home-section recent-posts" aria-labelledby="blogs-heading">
       <div class="section-title-row">
-        <h2 class="section-heading" id="notes-heading">Notes</h2>
-        <a class="section-link" href="/blog">All posts <span aria-hidden="true">↗</span></a>
+        <h2 class="section-heading" id="blogs-heading">Blogs</h2>
+        <a class="section-link" href="/blog">All posts</a>
       </div>
       <ul class="compact-post-list">
         {posts.map((post) => (
@@ -40,21 +56,13 @@ const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short
     </ul>
   </section>
 
-  <section class="home-section" aria-labelledby="interests-heading">
-    <h2 class="section-heading" id="interests-heading">Things I like</h2>
-    <ul class="interests">
-      {presentation.interests.map((interest) => (
-        <li>
-          <span class="interest-title">{interest.title}</span>
-          <span class="interest-detail">{interest.detail}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="home-section contact-section" aria-labelledby="contact-heading">
-    <h2 class="section-heading" id="contact-heading">Elsewhere</h2>
+  <section class="home-section links-section" aria-labelledby="links-heading">
+    <h2 class="section-heading" id="links-heading">Links</h2>
     <p>{presentation.contact}</p>
-    <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <ul>
+      <li><a href={`mailto:${site.email}`}>Email</a></li>
+      <li><a href={site.linkedIn} rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
+      <li><a href={site.codeberg} rel="me noopener noreferrer" target="_blank">Codeberg</a></li>
+    </ul>
   </section>
 </article>

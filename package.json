@@ -9,8 +9,7 @@
     "build": "bun scripts/build.ts",
     "preview": "bunx --bun astro preview",
     "lint": "bunx --bun eslint . && bunx --bun stylelint \"src/**/*.{astro,css}\"",
-    "deploy": "wrangler pages deploy dist --project-name=my-website --branch=main",
-    "reuse": "uvx reuse@6.2.0 lint"
+    "deploy": "wrangler pages deploy dist --project-name=my-website --branch=main"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

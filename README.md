@@ -1,12 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Keshav S
-
-SPDX-License-Identifier: MIT
--->
-
 # Keshav S
 
-A small public static personal website built with Astro, TypeScript, plain CSS, and Bun. It has a homepage and a Markdown blog.
+A small public static personal website built with Astro, TypeScript, plain CSS, and Bun. It has a homepage, work page, and Markdown blog.
 
 ## Run and check
 
@@ -17,7 +11,6 @@ bun run lint
 bun run check
 bun run build
 bun run preview
-bun run reuse
 ```
 
 `bun run build` deletes `dist/` before creating the public static artifact. Set the non-secret `SITE_URL=https://profile.keshav11.dev` in `.env` for canonical URLs and the sitemap.
@@ -41,15 +34,19 @@ updatedDate: 2026-09-14 # optional
 
 All committed non-draft Markdown becomes public. Keep unpublished work out of the merged branch. Reference PDFs are local source material and never public assets.
 
+## Keyboard navigation
+
+The header exposes `[h] home`, `[b] blogs`, and `[w] work`; those keys navigate when focus is not in an editable control or a modified shortcut. The theme button uses original inline sun/moon SVGs and remains available by Tab/Enter.
+
+On `/blog`, `/` opens the floating search. Arrow keys move through results anywhere on the page; `j` and `k` do the same when search is not focused. Enter opens the selected post. Escape leaves an input query applied while moving to results, or clears an existing result selection/filter. Standard keyboard and pointer navigation remain available.
+
 ## Delivery
 
 `main` is production source of truth. Create a feature branch from `main`, commit and push it, open a pull request, review it, then merge when satisfied. Codeberg branch protection is enabled outside this repository: it requires PRs, blocks direct and force pushes to `main`, requires successful checks, and retains the solo manual review step.
 
-The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It runs frozen install, lint, Astro/TypeScript checks, clean build, and `reuse lint` for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
+The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It runs frozen install, lint, Astro/TypeScript checks, and a clean build for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
 
-Codeberg hosted Woodpecker access is pending approval. After approval, enable this repository at `https://ci.codeberg.org/repos/add`, then create repository secrets named `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Do not put their values in the repository. The pipeline injects them only into the main-branch deployment step, never into pull-request checks.
-
-Until CI access is granted, deploy manually after the same local checks:
+Until hosted CI is active, deploy manually after the same local checks:
 
 ```bash
 SITE_URL=https://profile.keshav11.dev bun run build
@@ -58,6 +55,6 @@ bun run deploy
 
 The local deploy command uses pinned Wrangler and needs `CLOUDFLARE_ACCOUNT_ID` plus `CLOUDFLARE_API_TOKEN` in your shell environment. Never add either to `.env`, commits, issues, or pull requests.
 
-## Licensing
+## License
 
-This repository follows the [REUSE specification](https://reuse.software/spec/) and uses `REUSE.toml` plus `LICENSES/` texts. Original source code, configuration, design, and documentation are MIT-licensed. Original blog prose is CC BY 4.0. Third-party icon sources and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); their trademarks remain with their owners.
+Current original repository material is available under the [MIT License](LICENSE.md).

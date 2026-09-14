@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedPosts } from '../../lib/blog';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@/lib/blog';
 
 export async function getStaticPaths() {
   return (await getPublishedPosts()).map((post) => ({
