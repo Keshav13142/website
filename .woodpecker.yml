@@ -5,7 +5,7 @@ steps:
   verify:
     image: oven/bun:1.4.0
     commands:
-      - VP_VERSION=0.3.1 VP_NODE_MANAGER=no curl -fsSL https://vite.plus | bash
+      - curl -fsSL https://vite.plus | VP_VERSION=0.3.1 VP_NODE_MANAGER=no bash
       - export PATH="$HOME/.local/share/vite-plus/bin:$PATH"
       - vp install --frozen-lockfile
       - vp check
@@ -26,7 +26,7 @@ steps:
       CLOUDFLARE_API_TOKEN:
         from_secret: CLOUDFLARE_API_TOKEN
     commands:
-      - VP_VERSION=0.3.1 VP_NODE_MANAGER=no curl -fsSL https://vite.plus | bash
+      - curl -fsSL https://vite.plus | VP_VERSION=0.3.1 VP_NODE_MANAGER=no bash
       - export PATH="$HOME/.local/share/vite-plus/bin:$PATH"
       - vp install --frozen-lockfile
       - SITE_URL=https://profile.keshav11.dev vp run build

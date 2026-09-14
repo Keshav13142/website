@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPublishedPosts } from '@/lib/blog';
+import { formatShortDate } from '@/lib/dates';
 
 const posts = await getPublishedPosts();
 ---
@@ -27,7 +28,7 @@ const posts = await getPublishedPosts();
       {posts.map((post) => (
         <li id={`post-${post.data.slug}`} data-post data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}>
           <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
-            <time datetime={post.data.publishedDate.toISOString()}>{post.data.publishedDate.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase()}</time>
+            <time datetime={post.data.publishedDate.toISOString()}>{formatShortDate(post.data.publishedDate)}</time>
             <div>
               <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>

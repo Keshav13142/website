@@ -3,10 +3,10 @@ import { experience } from '@/data/experience';
 import { presentation } from '@/data/presentation';
 import { profile } from '@/data/profile';
 import { site } from '@/data/site';
+import { formatShortDate, formatMonthYear, monthYearDatetime } from '@/lib/dates';
 import { getPublishedPosts } from '@/lib/blog';
 
 const posts = (await getPublishedPosts()).slice(0, 4);
-const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
 ---
 
 <article class="page-content home">
@@ -23,7 +23,11 @@ const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short
     <ol class="work-list">
       {experience.slice(0, 3).map((entry) => (
         <li>
-          <p class="work-dates">{entry.start} — {entry.end}</p>
+          <p class="work-dates">
+            <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
+            <span aria-hidden="true">–</span>{' '}
+            {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
+          </p>
           <p><strong>{entry.company}</strong> <span aria-hidden="true">/</span> {entry.role}</p>
         </li>
       ))}
@@ -40,7 +44,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('en', { month: 'short
         {posts.map((post) => (
           <li>
             <a href={`/blog/${post.data.slug}/`}>
-              <time datetime={post.data.publishedDate.toISOString()}>{formatDate(post.data.publishedDate)}</time>
+              <time datetime={post.data.publishedDate.toISOString()}>{formatShortDate(post.data.publishedDate)}</time>
               <span>{post.data.title}</span>
             </a>
           </li>

@@ -393,26 +393,42 @@ html[data-theme="dark"] .theme-toggle:not([data-theme-current]) [data-theme-icon
 }
 
 .work-list--detailed {
-  max-width: 48rem;
-  margin-top: 2.75rem;
+  max-width: 58ch;
+  margin-top: 3rem;
 }
 
 .work-list--detailed li {
-  padding: 1.35rem 0;
+  display: block;
+  padding: 0;
+  border: 0;
 }
 
-.work-list--detailed .work-dates {
-  grid-row: span 3;
+.work-list--detailed li + li {
+  margin-top: 3.25rem;
 }
 
-.work-role,
-.work-description {
-  grid-column: 2;
-  color: var(--muted);
+.work-list--detailed li:last-child {
+  border: 0;
 }
 
-.work-description {
-  margin-top: 0.35rem !important;
+.work-list--detailed h2 {
+  font-size: 1.125rem;
+}
+
+.work-list--detailed .work-meta,
+.work-list--detailed .work-description {
+  color: var(--subtle);
+}
+
+.work-list--detailed .work-meta {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.work-list--detailed .work-description {
+  margin-top: 0.65rem;
+  color: var(--ink);
 }
 
 .links-section {

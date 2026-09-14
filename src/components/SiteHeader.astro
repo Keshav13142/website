@@ -30,13 +30,20 @@ const pageIsCurrent = (path: string) => currentPath === path || (path !== '/' &&
   window.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || isEditable(event.target)) return;
 
-    const destinations: Record<string, string> = { h: '/', b: '/blog', w: '/work' };
+    const key = event.key.toLowerCase();
+    if (key === 't') {
+      const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      if (!themeToggle) return;
+      event.preventDefault();
+      themeToggle.click();
+      return;
+    }
 
-    const destination = destinations[event.key.toLowerCase()];
+    const destinations: Record<string, string> = { h: '/', b: '/blog', w: '/work' };
+    const destination = destinations[key];
     if (!destination) return;
 
     event.preventDefault();
-
     window.location.assign(destination);
   });
 </script>

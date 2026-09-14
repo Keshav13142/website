@@ -38,7 +38,7 @@ All committed non-draft Markdown becomes public. Keep unpublished work out of th
 
 ## Keyboard navigation
 
-The header exposes `[h] home`, `[b] blogs`, and `[w] work`; those keys navigate when focus is not in an editable control or a modified shortcut. The theme button uses original inline sun/moon SVGs and remains available by Tab/Enter.
+The header exposes `[h] home`, `[b] blogs`, and `[w] work`; those keys navigate when focus is not in an editable control or a modified shortcut. `[t]` toggles the icon-only theme control with the same guards. The theme button uses original inline sun/moon SVGs and remains available by Tab/Enter.
 
 On `/blog`, `/` opens the floating search. Arrow keys move through results anywhere on the page; `j` and `k` do the same when search is not focused. Enter opens the selected post. Escape leaves an input query applied while moving to results, or clears an existing result selection/filter. Each article has deterministic links back to Blogs and to adjacent published posts. Standard keyboard and pointer navigation remain available.
 
@@ -46,9 +46,11 @@ On `/blog`, `/` opens the floating search. Arrow keys move through results anywh
 
 `main` is production source of truth. Create a feature branch from `main`, commit and push it, open a pull request, review it, then merge when satisfied. Codeberg branch protection is enabled outside this repository: it requires PRs, blocks direct and force pushes to `main`, requires successful checks, and retains the solo manual review step.
 
-The checked-in [Woodpecker pipeline](.woodpecker.yml) is for `ci.codeberg.org`. It installs pinned Vite+ `0.3.1`, runs frozen Vite+ install, `vp check`, `vp test`, Astro/TypeScript and Stylelint validation, and the clean Astro build for pull requests and pushes. The deployment step runs only after those gates on a push to `main`; it builds with `SITE_URL=https://profile.keshav11.dev` and deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
+The checked-in [Forgejo Actions workflow](.forgejo/workflows/ci.yml) runs on Codeberg-hosted `codeberg-small` runners for pull requests targeting `main` and pushes to `main`. It installs Bun `1.4.0` and Vite+ `0.3.1`, runs frozen install, `vp check`, `vp test`, Astro/TypeScript and Stylelint validation, and the clean Astro build. Its final deployment step runs only after those gates on a push to `main`, with Cloudflare credentials scoped to that step; it deploys `dist/` to the existing Cloudflare Pages project `my-website`. There are no preview deployments.
 
-Until hosted CI is active, deploy manually after the same local checks:
+Enable Actions manually in Codeberg repository **Settings → Units → Actions**, then add repository Actions secrets named `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Never add their values to source, commits, issues, or pull requests. [`.woodpecker.yml`](.woodpecker.yml) remains a dormant fallback if hosted Woodpecker access becomes available; enable only one deployment integration at a time to avoid duplicate deployments.
+
+Until Forgejo Actions is active, deploy manually after the same local checks:
 
 ```bash
 SITE_URL=https://profile.keshav11.dev vp run build

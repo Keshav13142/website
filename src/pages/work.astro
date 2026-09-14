@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { experience } from '@/data/experience';
+import { formatMonthYear, monthYearDatetime } from '@/lib/dates';
 ---
 
 <BaseLayout title="Work" description="Professional experience for Keshav S.">
@@ -10,9 +11,13 @@ import { experience } from '@/data/experience';
     <ol class="work-list work-list--detailed">
       {experience.map((entry) => (
         <li>
-          <p class="work-dates">{entry.start} — {entry.end}</p>
           <h2>{entry.company}</h2>
-          <p class="work-role">{entry.role}</p>
+          <p class="work-meta">
+            {entry.role} <span aria-hidden="true">·</span>{' '}
+            <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
+            <span aria-hidden="true">–</span>{' '}
+            {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
+          </p>
           {entry.description && <p class="work-description">{entry.description}</p>}
         </li>
       ))}

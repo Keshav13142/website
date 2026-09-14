@@ -14,13 +14,13 @@ Blog posts are public `.md` files under `src/content/blog/`. They require a uniq
 
 `/` is the homepage. `/blog` lists only real non-draft Markdown entries; `/work` presents only verified work history from `src/data/experience.ts`. Do not add fake posts, galleries, resume pages, metric heroes, dashboards, terminal imitations, stock imagery, trackers, or client frameworks.
 
-Use semantic HTML, visible keyboard focus, responsive layouts, reduced motion, and plain-text navigation. The theme control uses original inline sun/moon SVGs with an accessible action label. Header shortcuts are intentional: `h`, `b`, and `w` navigate when focus is not editable. Blog shortcuts use `/`, Escape, arrows, `j`/`k`, and Enter without interfering with text entry. Keep the shared frame stable across pages.
+Use semantic HTML, visible keyboard focus, responsive layouts, reduced motion, and plain-text navigation. The theme control uses original inline sun/moon SVGs with an accessible action label. Header shortcuts are intentional: `h`, `b`, and `w` navigate and `t` toggles the theme when focus is not editable; ignore all modified keys. Blog shortcuts use `/`, Escape, arrows, `j`/`k`, and Enter without interfering with text entry. Keep the shared frame stable across pages.
 
 ## Delivery and licensing
 
 `main` is production source of truth. Work from a feature branch, open a PR, review it, and merge only when satisfied. Codeberg branch protection is configured outside this repository: require PRs and passing checks; deny direct and force pushes; retain solo manual review. Do not bypass it.
 
-The checked-in Woodpecker configuration pins Vite+ 0.3.1, runs frozen Vite+ install, `vp check`, `vp test`, Astro/TypeScript and Stylelint checks, and the clean Astro build on PRs and pushes. It deploys only successful `main` pushes to Cloudflare Pages project `my-website`; there are no preview deployments. Cloudflare credentials are CI secrets only and must appear only in the deployment step. Use the documented manual Wrangler fallback until hosted CI is active.
+The checked-in Forgejo Actions workflow uses Codeberg’s `codeberg-small` runner and pins Bun 1.4.0 plus Vite+ 0.3.1. It runs frozen install, `vp check`, `vp test`, Astro/TypeScript and Stylelint checks, and the clean Astro build for PRs targeting `main` and pushes to `main`; only a successful `main` push deploys to Cloudflare Pages project `my-website`. There are no preview deployments. Enable Actions manually in Codeberg Settings → Units, then add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Cloudflare credentials are CI secrets only and must appear only in the deployment step. Keep `.woodpecker.yml` as a dormant fallback, and enable only one deployment integration at a time. Use the documented manual Wrangler fallback until Forgejo Actions is active.
 
 Current original repository material is MIT-licensed under `LICENSE.md`.
 
