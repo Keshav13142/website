@@ -1,0 +1,27 @@
+---
+import type { Experience } from '@/data/experience';
+import { formatMonthYear, monthYearDatetime } from '@/lib/dates';
+
+interface Props {
+  entries: readonly Experience[];
+  presentation: 'compact' | 'detailed';
+}
+
+const { entries, presentation } = Astro.props;
+const detailed = presentation === 'detailed';
+---
+
+<ol class:list={['work-list', `work-list--${presentation}`]}>
+  {entries.map((entry) => (
+    <li>
+      {detailed ? <h2>{entry.company}</h2> : <h3>{entry.company}</h3>}
+      <p class="work-meta">
+        {entry.role} <span aria-hidden="true">·</span>{' '}
+        <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
+        <span aria-hidden="true">–</span>{' '}
+        {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
+      </p>
+      {detailed && entry.description && <p class="work-description">{entry.description}</p>}
+    </li>
+  ))}
+</ol>

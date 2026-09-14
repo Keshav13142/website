@@ -1,26 +1,13 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import ExperienceList from '@/components/ExperienceList.astro';
 import { experience } from '@/data/experience';
-import { formatMonthYear, monthYearDatetime } from '@/lib/dates';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Work" description="Professional experience for Keshav S.">
   <section class="page-content work-page" aria-labelledby="work-title">
     <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
     <h1 id="work-title">Work</h1>
-    <ol class="work-list work-list--detailed">
-      {experience.map((entry) => (
-        <li>
-          <h2>{entry.company}</h2>
-          <p class="work-meta">
-            {entry.role} <span aria-hidden="true">·</span>{' '}
-            <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
-            <span aria-hidden="true">–</span>{' '}
-            {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
-          </p>
-          {entry.description && <p class="work-description">{entry.description}</p>}
-        </li>
-      ))}
-    </ol>
+    <ExperienceList entries={experience} presentation="detailed" />
   </section>
 </BaseLayout>

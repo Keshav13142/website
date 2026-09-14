@@ -1,9 +1,10 @@
 ---
+import ExperienceList from '@/components/ExperienceList.astro';
 import { experience } from '@/data/experience';
 import { presentation } from '@/data/presentation';
 import { profile } from '@/data/profile';
 import { site } from '@/data/site';
-import { formatShortDate, formatMonthYear, monthYearDatetime } from '@/lib/dates';
+import { formatShortDate } from '@/lib/dates';
 import { getPublishedPosts } from '@/lib/blog';
 
 const posts = (await getPublishedPosts()).slice(0, 4);
@@ -20,18 +21,7 @@ const posts = (await getPublishedPosts()).slice(0, 4);
       <h2 class="section-heading" id="work-heading">Work</h2>
       <a class="section-link" href="/work">All experience</a>
     </div>
-    <ol class="work-list">
-      {experience.slice(0, 3).map((entry) => (
-        <li>
-          <p class="work-dates">
-            <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
-            <span aria-hidden="true">–</span>{' '}
-            {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
-          </p>
-          <p><strong>{entry.company}</strong> <span aria-hidden="true">/</span> {entry.role}</p>
-        </li>
-      ))}
-    </ol>
+    <ExperienceList entries={experience.slice(0, 3)} presentation="compact" />
   </section>
 
   {posts.length > 0 && (
