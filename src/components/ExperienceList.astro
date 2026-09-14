@@ -19,7 +19,11 @@ const detailed = presentation === 'detailed';
         {entry.role} <span aria-hidden="true">·</span>{' '}
         <time datetime={monthYearDatetime(entry.start)}>{formatMonthYear(entry.start)}</time>{' '}
         <span aria-hidden="true">–</span>{' '}
-        {entry.end ? <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time> : 'Present'}
+        {entry.end ? (
+          <time datetime={monthYearDatetime(entry.end)}>{formatMonthYear(entry.end)}</time>
+        ) : (
+          'Present'
+        )}
       </p>
       {detailed && entry.description && <p class="work-description">{entry.description}</p>}
     </li>
