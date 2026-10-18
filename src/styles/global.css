@@ -293,7 +293,10 @@ html[data-theme="dark"] .theme-toggle:not([data-theme-current]) [data-theme-icon
 }
 
 .section-link {
+  display: inline-flex;
   flex: none;
+  gap: 0.3em;
+  align-items: center;
   margin-bottom: 1.5rem;
   font-size: var(--type-meta);
   text-decoration: none;
@@ -302,6 +305,22 @@ html[data-theme="dark"] .theme-toggle:not([data-theme-current]) [data-theme-icon
 .section-link:hover,
 .section-link:active {
   text-decoration: underline;
+}
+
+.section-link svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-link svg {
+    transition: transform 200ms;
+  }
+
+  .section-link:hover svg,
+  .section-link:focus-visible svg {
+    transform: translate(0.2em, -0.2em);
+  }
 }
 
 .home ul {

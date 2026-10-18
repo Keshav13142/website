@@ -8,7 +8,9 @@ const blog = defineCollection({
   loader: glob({
     base: "./src/content/blog",
     pattern: "**/*.md",
-    generateId: ({ data }) => String(data.slug),
+    // Astro defaults to the slug as ID and silently overwrites duplicates.
+    // File paths never collide, so getPublishedPosts can report duplicate slugs.
+    generateId: ({ entry }) => entry,
   }),
   schema: z.object({
     title: z.string(),

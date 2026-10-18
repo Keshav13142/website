@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { hasShortcutModifier } from "./keyboard";
+import { hasCommandModifier, hasShortcutModifier } from "./keyboard";
+
+describe("hasCommandModifier", () => {
+  it("blocks Alt, Control, and Meta but allows Shift", () => {
+    expect(hasCommandModifier({ altKey: true })).toBe(true);
+    expect(hasCommandModifier({ ctrlKey: true })).toBe(true);
+    expect(hasCommandModifier({ metaKey: true })).toBe(true);
+    expect(hasCommandModifier({ shiftKey: true })).toBe(false);
+  });
+});
 
 describe("hasShortcutModifier", () => {
   it("allows plain key presses", () => {

@@ -69,14 +69,9 @@ const person = {
       const root = document.documentElement;
       const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
       const media = matchMedia('(prefers-color-scheme: dark)');
-      let choice: 'light' | 'dark' | null = null;
-
-      try {
-        const saved = localStorage.getItem('theme');
-        choice = saved === 'light' || saved === 'dark' ? saved : null;
-      } catch {
-        // Browser storage may be unavailable.
-      }
+      // The inline head script has already read the saved choice into data-theme.
+      const saved = root.getAttribute('data-theme');
+      let choice: 'light' | 'dark' | null = saved === 'light' || saved === 'dark' ? saved : null;
 
       const effectiveTheme = () => choice ?? (media.matches ? 'dark' : 'light');
       const apply = () => {

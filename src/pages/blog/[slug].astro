@@ -1,20 +1,19 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getAdjacentPosts, getPublishedPosts, getReadingMinutes } from '@/lib/blog';
+import { getPublishedPosts, getReadingMinutes } from '@/lib/blog';
 import { formatShortDate } from '@/lib/dates';
 
 export async function getStaticPaths() {
-  return (await getPublishedPosts()).map((post) => ({
+  // Posts are newest first, so previous is newer and next is older.
+  return (await getPublishedPosts()).map((post, index, posts) => ({
     params: { slug: post.data.slug },
-    props: { post },
+    props: { post, previous: posts[index - 1], next: posts[index + 1] },
   }));
 }
 
-const { post } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
-const posts = await getPublishedPosts();
-const { previous, next } = getAdjacentPosts(posts, post.data.slug);
 const readingMinutes = getReadingMinutes(post.body ?? '');
 ---
 

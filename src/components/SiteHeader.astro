@@ -33,16 +33,7 @@ const pageIsCurrent = (path: string) =>
 </header>
 
 <script>
-  import { hasShortcutModifier } from '@/lib/keyboard';
-
-  const isEditable = (target: EventTarget | null) => {
-    if (!(target instanceof Element)) return false;
-
-    return (
-      target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') ||
-      Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'))
-    );
-  };
+  import { hasShortcutModifier, isEditable } from '@/lib/keyboard';
 
   window.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || hasShortcutModifier(event) || isEditable(event.target)) return;

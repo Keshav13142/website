@@ -1,5 +1,6 @@
 ---
 import ExperienceList from '@/components/ExperienceList.astro';
+import SectionLink from '@/components/SectionLink.astro';
 import { experience } from '@/data/experience';
 import { presentation } from '@/data/presentation';
 import { profile } from '@/data/profile';
@@ -21,9 +22,7 @@ const posts = (await getPublishedPosts()).slice(0, 4);
       <h2 class="section-heading" id="work-heading">
         Work
       </h2>
-      <a class="section-link" href="/work">
-        All experience
-      </a>
+      <SectionLink href="/work">All experience</SectionLink>
     </div>
     <ExperienceList entries={experience.slice(0, 3)} presentation="compact" />
   </section>
@@ -34,9 +33,7 @@ const posts = (await getPublishedPosts()).slice(0, 4);
         <h2 class="section-heading" id="blogs-heading">
           Blogs
         </h2>
-        <a class="section-link" href="/blog">
-          All posts
-        </a>
+        <SectionLink href="/blog">All posts</SectionLink>
       </div>
       <ul class="compact-post-list">
         {posts.map((post) => (
