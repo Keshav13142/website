@@ -75,7 +75,7 @@ const posts = await getPublishedPosts();
   </section>
 
   <script>
-    import { isEditable } from '@/lib/keyboard';
+    import { hasCommandModifier, hasShortcutModifier, isEditable } from '@/lib/keyboard';
 
     const form = document.querySelector<HTMLFormElement>('.search');
     const search = document.querySelector<HTMLInputElement>('#blog-search');
@@ -190,7 +190,7 @@ const posts = await getPublishedPosts();
     trigger?.addEventListener('click', openSearch);
 
     window.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.defaultPrevented || hasCommandModifier(event)) return;
       const key = event.key;
       const editable = isEditable(event.target);
       // Many keyboard layouts need Shift to type "/", so check it before rejecting Shift.
@@ -199,7 +199,7 @@ const posts = await getPublishedPosts();
         openSearch();
         return;
       }
-      if (event.shiftKey) return;
+      if (hasShortcutModifier(event)) return;
       if (key === 'Escape') {
         if (isSearchFocused()) {
           event.preventDefault();

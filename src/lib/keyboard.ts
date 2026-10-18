@@ -5,8 +5,11 @@ type ShortcutModifierState = {
   shiftKey?: boolean;
 };
 
+export const hasCommandModifier = (event: ShortcutModifierState): boolean =>
+  Boolean(event.altKey || event.ctrlKey || event.metaKey);
+
 export const hasShortcutModifier = (event: ShortcutModifierState): boolean =>
-  Boolean(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey);
+  hasCommandModifier(event) || Boolean(event.shiftKey);
 
 const editableSelector = '[contenteditable="true"], [contenteditable=""]';
 

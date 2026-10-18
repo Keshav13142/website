@@ -2,15 +2,15 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-import { slugPattern } from "../scripts/blog-validation";
-
-const slug = z.string().regex(slugPattern, "Slug must be lowercase kebab-case.");
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase kebab-case.");
 
 const blog = defineCollection({
   loader: glob({
     base: "./src/content/blog",
     pattern: "**/*.md",
-    generateId: ({ data }) => String(data.slug),
+    // Astro defaults to the slug as ID and silently overwrites duplicates.
+    // File paths never collide, so getPublishedPosts can report duplicate slugs.
+    generateId: ({ entry }) => entry,
   }),
   schema: z.object({
     title: z.string(),

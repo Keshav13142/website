@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://keshav11.dev/sitemap.xml
