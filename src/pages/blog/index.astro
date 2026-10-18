@@ -75,7 +75,7 @@ const posts = await getPublishedPosts();
   </section>
 
   <script>
-    import { hasShortcutModifier } from '@/lib/keyboard';
+    import { isEditable } from '@/lib/keyboard';
 
     const form = document.querySelector<HTMLFormElement>('.search');
     const search = document.querySelector<HTMLInputElement>('#blog-search');
@@ -92,15 +92,8 @@ const posts = await getPublishedPosts();
     const visiblePosts = () => posts.filter((post) => !post.hidden);
     const focusList = () => list?.focus({ preventScroll: true });
     const isSearchFocused = () => document.activeElement === search;
-    const isSearchTrigger = (target: EventTarget | null) =>
-      target instanceof Element && Boolean(target.closest('[data-search-trigger]'));
-    const isEditable = (target: EventTarget | null) => {
-      if (!(target instanceof Element)) return false;
-      return (
-        target.matches('input, textarea, select, [contenteditable="true"], [contenteditable=""]') ||
-        Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'))
-      );
-    };
+    const isControl = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('a, button'));
 
     const setOpen = (open: boolean) => {
       if (!form) return;
@@ -197,14 +190,16 @@ const posts = await getPublishedPosts();
     trigger?.addEventListener('click', openSearch);
 
     window.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || hasShortcutModifier(event)) return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const key = event.key;
       const editable = isEditable(event.target);
+      // Many keyboard layouts need Shift to type "/", so check it before rejecting Shift.
       if (key === '/' && !editable) {
         event.preventDefault();
         openSearch();
         return;
       }
+      if (event.shiftKey) return;
       if (key === 'Escape') {
         if (isSearchFocused()) {
           event.preventDefault();
@@ -231,7 +226,7 @@ const posts = await getPublishedPosts();
       }
       if (
         key === 'Enter' &&
-        (isSearchFocused() || (!editable && !isSearchTrigger(event.target))) &&
+        (isSearchFocused() || (!editable && !isControl(event.target))) &&
         selectedIndex !== null
       ) {
         event.preventDefault();

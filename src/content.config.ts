@@ -2,7 +2,9 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase kebab-case.");
+import { slugPattern } from "../scripts/blog-validation";
+
+const slug = z.string().regex(slugPattern, "Slug must be lowercase kebab-case.");
 
 const blog = defineCollection({
   loader: glob({
