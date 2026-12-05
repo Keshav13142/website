@@ -36,7 +36,15 @@ const pageIsCurrent = (path: string) =>
   import { hasShortcutModifier, isEditable } from '@/lib/keyboard';
 
   window.addEventListener('keydown', (event) => {
-    if (event.defaultPrevented || hasShortcutModifier(event) || isEditable(event.target)) return;
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.repeat ||
+      hasShortcutModifier(event) ||
+      isEditable(event.target)
+    ) {
+      return;
+    }
 
     const key = event.key.toLowerCase();
     if (key === 't') {

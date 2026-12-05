@@ -13,7 +13,13 @@ const posts = await getPublishedPosts();
     </a>
     <h1 id="blog-title">Blogs</h1>
     <p class="blog-keyboard-help">
-      <button class="search-trigger" type="button" data-search-trigger aria-controls="blog-search">
+      <button
+        class="search-trigger"
+        type="button"
+        data-search-trigger
+        aria-controls="blog-search"
+        aria-expanded="false"
+      >
         press <kbd>/</kbd>
         <span>to search</span>
       </button>
@@ -22,7 +28,7 @@ const posts = await getPublishedPosts();
         ·{' '}
       </span>
       <kbd>j</kbd>/<kbd>k</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> navigate · <kbd>Enter</kbd> opens ·{' '}
-      <kbd>Esc</kbd> exits or clears
+      <kbd>Esc</kbd> clears
     </p>
     <form class="search" action="/blog" method="get" role="search" data-search-open="false" hidden>
       <label class="visually-hidden" for="blog-search">
@@ -53,28 +59,39 @@ const posts = await getPublishedPosts();
         Search needs JavaScript. Use your browser’s find feature to look through published posts.
       </p>
     </noscript>
-    <ul class="post-list" data-post-list tabindex="-1" aria-label="Blog posts">
-      {posts.map((post) => (
-        <li
-          id={`post-${post.data.slug}`}
-          data-post
-          data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}
-        >
-          <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
-            <time datetime={post.data.publishedDate.toISOString()}>
-              {formatShortDate(post.data.publishedDate)}
-            </time>
-            <div>
-              <h2>{post.data.title}</h2>
-              <p>{post.data.description}</p>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {posts.length === 0 ? (
+      <p class="search-note">No posts yet.</p>
+    ) : (
+      <ul class="post-list" data-post-list tabindex="-1" aria-label="Blog posts">
+        {posts.map((post) => (
+          <li
+            id={`post-${post.data.slug}`}
+            data-post
+            data-searchable={`${post.data.title} ${post.data.description}`.toLowerCase()}
+          >
+            <a class="post-list-row" href={`/blog/${post.data.slug}/`}>
+              <time datetime={post.data.publishedDate.toISOString()}>
+                {formatShortDate(post.data.publishedDate)}
+              </time>
+              <div>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </section>
 
   <script>
+    import {
+      getNextSelectionIndex,
+      getSearchStatus,
+      matchesSearchQuery,
+      normalizeSearchQuery,
+      shouldResetOnEscape,
+    } from '@/lib/blog-search';
     import { hasCommandModifier, hasShortcutModifier, isEditable } from '@/lib/keyboard';
 
     const form = document.querySelector<HTMLFormElement>('.search');
@@ -84,7 +101,8 @@ const posts = await getPublishedPosts();
     const list = document.querySelector<HTMLUListElement>('[data-post-list]');
     const posts = [...document.querySelectorAll<HTMLLIElement>('[data-post]')];
     let selectedIndex: number | null = null;
-    let debounce: number | undefined;
+    let activeQuery: string | null = null;
+    let urlSyncTimer: number | undefined;
 
     document.documentElement.classList.add('blog-search-ready');
     if (form) form.hidden = false;
@@ -92,12 +110,13 @@ const posts = await getPublishedPosts();
     const visiblePosts = () => posts.filter((post) => !post.hidden);
     const focusList = () => list?.focus({ preventScroll: true });
     const isSearchFocused = () => document.activeElement === search;
+    const isSearchOpen = () => form?.dataset.searchOpen === 'true';
     const isControl = (target: EventTarget | null) =>
       target instanceof Element && Boolean(target.closest('a, button'));
 
     const setOpen = (open: boolean) => {
-      if (!form) return;
-      form.dataset.searchOpen = String(open);
+      if (form) form.dataset.searchOpen = String(open);
+      trigger?.setAttribute('aria-expanded', String(open));
     };
 
     const setSelected = (index: number | null, scroll = false) => {
@@ -118,44 +137,70 @@ const posts = await getPublishedPosts();
       if (scroll) selected.scrollIntoView({ block: 'nearest' });
     };
 
-    const update = (value: string, replace = true) => {
-      const query = value.trim();
-      const matches = posts.filter(
-        (post) => post.dataset.searchable?.includes(query.toLowerCase()) ?? false,
-      );
-      for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
-      if (status) {
-        const message =
-          query && matches.length > 0
-            ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-            : query
-              ? 'No matches'
-              : posts.length === 0
-                ? 'No posts yet'
-                : '';
-        status.textContent = message;
-        status.hidden = message.length === 0;
-      }
-      setSelected(query && matches.length > 0 ? 0 : null);
-      if (replace) {
-        const url = new URL(window.location.href);
-        if (query) url.searchParams.set('q', query);
-        else url.searchParams.delete('q');
+    const syncUrl = () => {
+      window.clearTimeout(urlSyncTimer);
+      urlSyncTimer = undefined;
+      const query = activeQuery ?? '';
+      const url = new URL(window.location.href);
+      const current = url.searchParams.get('q') ?? '';
+      if (current === query) return;
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      try {
         history.replaceState(null, '', url);
+      } catch {
+        // History updates may be restricted or rate-limited.
       }
     };
 
-    const moveSelection = (direction: number) => {
+    const scheduleUrlSync = () => {
+      window.clearTimeout(urlSyncTimer);
+      urlSyncTimer = window.setTimeout(syncUrl, 200);
+    };
+
+    const update = (value: string, urlSync: 'debounced' | 'immediate' | 'none' = 'debounced') => {
+      const query = normalizeSearchQuery(value);
+      const queryChanged = query !== activeQuery;
+      activeQuery = query;
+      const matches = posts.filter((post) =>
+        matchesSearchQuery(post.dataset.searchable ?? '', query),
+      );
+      for (const post of posts) post.hidden = query.length > 0 && !matches.includes(post);
+      if (status) {
+        const message = getSearchStatus(query, matches.length);
+        status.textContent = message;
+        status.hidden = message.length === 0;
+      }
+      if (queryChanged) {
+        setSelected(query && matches.length > 0 ? 0 : null);
+      }
+      if (urlSync === 'immediate' || (urlSync === 'debounced' && query.length === 0)) {
+        syncUrl();
+      } else if (urlSync === 'debounced') {
+        scheduleUrlSync();
+      }
+    };
+
+    const clearSearch = () => {
+      if (search) search.value = '';
+      update('', 'immediate');
+      setSelected(null);
+      setOpen(false);
+    };
+
+    const moveSelection = (direction: 1 | -1) => {
       const visible = visiblePosts();
       if (visible.length === 0) return;
-      setSelected(
-        selectedIndex === null
-          ? direction > 0
-            ? 0
-            : visible.length - 1
-          : selectedIndex + direction,
-        true,
-      );
+      let startIndex = selectedIndex;
+      if (startIndex === null && document.activeElement instanceof Element) {
+        const focusedPost = document.activeElement.closest<HTMLLIElement>('[data-post]');
+        if (focusedPost) {
+          const focusedIndex = visible.indexOf(focusedPost);
+          if (focusedIndex !== -1) startIndex = focusedIndex;
+        }
+      }
+      setSelected(getNextSelectionIndex(visible.length, startIndex, direction), true);
+      if (!isSearchFocused()) focusList();
     };
 
     const openSearch = () => {
@@ -167,30 +212,51 @@ const posts = await getPublishedPosts();
       if (selectedIndex === null) return;
       const selected = visiblePosts()[selectedIndex];
       const link = selected?.querySelector<HTMLAnchorElement>('a');
-      if (link) window.location.assign(link.href);
+      if (!link) return;
+      syncUrl();
+      window.location.assign(link.href);
     };
 
     if (search) {
-      const restoredQuery = new URL(window.location.href).searchParams.get('q') ?? '';
+      const restoredQuery = normalizeSearchQuery(
+        new URL(window.location.href).searchParams.get('q') ?? '',
+      );
       search.value = restoredQuery;
-      update(restoredQuery, false);
+      update(restoredQuery, 'none');
       setOpen(restoredQuery.length > 0);
-      search.addEventListener('input', () => {
-        window.clearTimeout(debounce);
-        debounce = window.setTimeout(() => update(search.value), 200);
+      search.addEventListener('input', () => update(search.value, 'debounced'));
+      search.addEventListener('blur', syncUrl);
+      search.addEventListener('focus', () => {
+        setOpen(true);
+        if (activeQuery && selectedIndex === null && visiblePosts().length > 0) {
+          setSelected(0);
+        }
       });
-      search.addEventListener('focus', () => setOpen(true));
     }
 
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (search) update(search.value, 'immediate');
       openSelected();
     });
 
+    list?.addEventListener('click', syncUrl);
     trigger?.addEventListener('click', openSearch);
 
+    document.addEventListener('focusin', (event) => {
+      if (selectedIndex === null) return;
+      if (
+        event.target === list ||
+        event.target === trigger ||
+        (event.target instanceof Node && form?.contains(event.target))
+      ) {
+        return;
+      }
+      setSelected(null);
+    });
+
     window.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || hasCommandModifier(event)) return;
+      if (event.defaultPrevented || event.isComposing || hasCommandModifier(event)) return;
       const key = event.key;
       const editable = isEditable(event.target);
       // Many keyboard layouts need Shift to type "/", so check it before rejecting Shift.
@@ -201,19 +267,19 @@ const posts = await getPublishedPosts();
       }
       if (hasShortcutModifier(event)) return;
       if (key === 'Escape') {
-        if (isSearchFocused()) {
+        if (
+          shouldResetOnEscape({
+            isOpen: isSearchOpen(),
+            inputValue: search?.value ?? '',
+            activeQuery: activeQuery ?? '',
+            hasHiddenPosts: posts.some((post) => post.hidden),
+            selectedIndex,
+          })
+        ) {
           event.preventDefault();
-          setOpen(false);
-          focusList();
-          return;
-        }
-        if (selectedIndex !== null || list?.contains(document.activeElement)) {
-          event.preventDefault();
-          window.clearTimeout(debounce);
-          if (search) search.value = '';
-          update('');
-          setOpen(false);
-          focusList();
+          const returnFocusToList = Boolean(form?.contains(document.activeElement));
+          clearSearch();
+          if (returnFocusToList) focusList();
         }
         return;
       }
@@ -226,6 +292,7 @@ const posts = await getPublishedPosts();
       }
       if (
         key === 'Enter' &&
+        !event.repeat &&
         (isSearchFocused() || (!editable && !isControl(event.target))) &&
         selectedIndex !== null
       ) {

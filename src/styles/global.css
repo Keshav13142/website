@@ -645,11 +645,11 @@ html[data-theme="dark"] .theme-toggle:not([data-theme-current]) [data-theme-icon
   list-style: none;
 }
 
-.post-list li {
+.post-list:has(li:not([hidden])) {
   border-top: 1px solid var(--line);
 }
 
-.post-list li:last-child {
+.post-list li {
   border-bottom: 1px solid var(--line);
 }
 

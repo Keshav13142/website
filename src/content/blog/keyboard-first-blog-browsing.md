@@ -16,7 +16,7 @@ Press `/` to open the search field. A query filters titles and descriptions and 
 - `k` and Up move to the previous visible post.
 - The selection wraps at either end of the visible list.
 - Enter opens the selected post.
-- Escape first leaves a query applied and moves to the result list; a second Escape clears the filter.
+- Escape clears the active search or selection, closes the search field, and restores the full list.
 
 The selected row uses a subtle background instead of a layout-changing border. That gives the current result a visible state without moving the date, title, or description.
 
