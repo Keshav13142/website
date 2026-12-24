@@ -24,6 +24,6 @@ The checked-in Forgejo Actions workflow uses Codeberg’s `codeberg-small` runne
 
 ## Commands and hygiene
 
-Use `vp install --frozen-lockfile`, `vp check`, `vp test`, `vp run framework-check`, `vp run styles`, and `SITE_URL=https://keshav11.dev vp run build`. Vite+ delegates package operations to Bun. `vp build` is Vite’s built-in build and cannot currently drive Astro; use `vp run build` for this site. Inspect UI changes in a browser at desktop and mobile sizes, in both themes, with keyboard focus. The Astro build deletes `dist/` first.
+Use `bun install --frozen-lockfile`, `bunx vp check`, `bunx vp test`, `bunx vp run framework-check`, `bunx vp run styles`, and `SITE_URL=https://keshav11.dev bunx vp run build`. Vite+ is a project dependency, not a global install, so always run it through `bunx`. `bunx vp build` is Vite’s built-in build and cannot currently drive Astro; use `bunx vp run build` for this site. Inspect UI changes in a browser at desktop and mobile sizes, in both themes, with keyboard focus. The Astro build deletes `dist/` first.
 
 Keep changes focused. Do not commit unless asked. Run `git diff --check` and confirm no staged files before handoff. Do not create or maintain progress documents.
