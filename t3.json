@@ -1,5 +1,7 @@
 {
   "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": "public/favicon.svg",
+  "defaultThreadEnvMode": "worktree",
   "scripts": [
     {
       "name": "Setup",
@@ -22,6 +24,11 @@
       "name": "Build",
       "icon": "build",
       "command": "mise run build"
+    },
+    {
+      "name": "Verify",
+      "icon": "test",
+      "command": "mise run verify"
     },
     {
       "name": "Dev",
