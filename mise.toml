@@ -1,0 +1,29 @@
+[tools]
+bun = "1.4.0"
+
+[tasks.setup]
+description = "Install locked dependencies and sync Astro types"
+env = { CI = "true" }
+run = ["bun install --frozen-lockfile", "bunx vp exec astro sync"]
+
+[tasks.check]
+description = "Run Vite+, Astro/TypeScript, Stylelint, and Astro format checks"
+run = [
+  "bunx vp check",
+  "bunx vp run framework-check",
+  "bunx vp run styles",
+  "bunx vp run format:astro",
+]
+
+[tasks.test]
+description = "Run tests"
+run = "bunx vp test"
+
+[tasks.build]
+description = "Build the static site"
+env = { SITE_URL = "https://keshav11.dev" }
+run = "bunx vp run build"
+
+[tasks.dev]
+description = "Start the Astro development server"
+run = "bunx vp run dev"
