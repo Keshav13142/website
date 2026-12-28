@@ -5,7 +5,7 @@ export const site = {
   title: profile.role,
   description: "A small personal website for Keshav S, a software engineer.",
   email: "keshavv_s@proton.me",
-  linkedIn: "https://www.linkedin.com/in/keshav13142",
+  linkedIn: "https://www.linkedin.com/in/keshavv-s",
   github: "https://github.com/un-definedd",
   url: process.env.SITE_URL?.replace(/\/$/, ""),
 } as const;
