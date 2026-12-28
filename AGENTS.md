@@ -18,9 +18,9 @@ Use semantic HTML, visible keyboard focus, responsive layouts, reduced motion, a
 
 ## Delivery
 
-`main` is production source of truth. Work from a feature branch, open a PR, review it, and merge only when satisfied. Codeberg branch protection is configured outside this repository: require PRs and passing checks; deny direct and force pushes; retain solo manual review. Do not bypass it.
+`main` is production source of truth. Work from a feature branch, open a PR, review it, and merge only when satisfied. GitHub branch protection is configured outside this repository: require PRs and passing checks; deny direct and force pushes; retain solo manual review. Do not bypass it.
 
-The checked-in Forgejo Actions workflow uses Codeberg’s `codeberg-small` runner and `mise` (`mise.toml` + `mise.lock`). For PRs targeting `main` and pushes to `main`, it runs `mise run setup`, `mise run check` (`vp check`, Astro/TypeScript, Stylelint, and Astro formatting), `mise run test`, and `mise run build`. Only a successful `main` push deploys to Cloudflare Pages project `my-website`. There are no preview deployments. Enable Actions manually in Codeberg Settings → Units, then add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Repository secret values are CI-only and must appear only in the deployment step. Until Forgejo Actions is active, use the manual Wrangler fallback with separately authorized local credentials, and never commit them.
+The checked-in GitHub Actions workflow uses the `ubuntu-latest` runner and `mise` (`mise.toml` + `mise.lock`). For PRs targeting `main` and pushes to `main`, it runs `mise run setup`, `mise run check` (`vp check`, Astro/TypeScript, Stylelint, and Astro formatting), `mise run test`, and `mise run build`. Only a successful `main` push deploys to Cloudflare Pages project `my-website`. There are no preview deployments. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Repository secret values are CI-only and must appear only in the deployment step. Set the repository variable `PAGES_DEPLOY_ENABLED` to `true` after disabling the previous deployment workflow. Until deployment is enabled, use the manual Wrangler fallback with separately authorized local credentials, and never commit them.
 
 ## Commands and hygiene
 

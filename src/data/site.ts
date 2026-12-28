@@ -6,6 +6,6 @@ export const site = {
   description: "A small personal website for Keshav S, a software engineer.",
   email: "keshavv_s@proton.me",
   linkedIn: "https://www.linkedin.com/in/keshav13142",
-  codeberg: "https://codeberg.org/un-defined",
+  github: "https://github.com/Keshav13142",
   url: process.env.SITE_URL?.replace(/\/$/, ""),
 } as const;
